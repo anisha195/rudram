@@ -1,0 +1,205 @@
+
+document.addEventListener("DOMContentLoaded", function () {
+        const counters = document.querySelectorAll(".count");
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+
+                const el = entry.target;
+                const target = Number(el.dataset.target);
+                const duration = 2000; // milliseconds
+                const start = performance.now();
+
+                function update(now) {
+                    const progress = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3); // slows down near the end
+                    el.textContent = Math.floor(eased * target);
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        el.textContent = target;
+                    }
+                }
+
+                requestAnimationFrame(update);
+                observer.unobserve(el); // count only once
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(function (counter) {
+            observer.observe(counter);
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        // Every element slides in from the left
+        const targets = [
+            ".hero-panel",
+            ".about-images",
+            ".about-label, .about-heading, .about-text, .product-list",
+            ".sell-heading",
+            ".sell-card",
+            ".why-head",
+            ".why-item",
+            ".stat-card",
+            ".faq-section",
+            ".about-intro",
+            ".goals-section"
+        ];
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        targets.forEach(function (selector) {
+            document.querySelectorAll(selector).forEach(function (el, i) {
+                el.classList.add("reveal", "reveal-left");
+                el.style.transitionDelay = Math.min(i, 6) * 0.1 + "s";
+                observer.observe(el);
+            });
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const rows = document.querySelectorAll(".testi-rows .testi-track");
+
+        if (rows.length) {
+            rows.forEach(function (track) {
+                const cards = Array.from(track.children);
+                const count = cards.length;
+                const direction = track.dataset.direction;
+                let index = 0;
+                const clones = document.createDocumentFragment();
+
+                cards.forEach(function (card) {
+                    const clone = card.cloneNode(true);
+                    clone.setAttribute("aria-hidden", "true");
+                    if (direction === "left") {
+                        track.appendChild(clone);
+                    } else {
+                        clones.appendChild(clone);
+                    }
+                });
+
+                if (direction === "right") {
+                    track.insertBefore(clones, track.firstChild);
+                }
+
+                function step() {
+                    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+                    return track.children[0].offsetWidth + gap;
+                }
+
+                function baseOffset() {
+                    return direction === "left" ? 0 : -count * step();
+                }
+
+                function updatePosition() {
+                    track.style.transform = "translateX(" + (baseOffset() - index * step()) + "px)";
+                }
+
+                function advance() {
+                    index += direction === "left" ? 1 : -1;
+
+                    if (Math.abs(index) === count) {
+                        track.style.transition = "none";
+                        index = 0;
+                        updatePosition();
+                        track.offsetHeight;
+                        track.style.transition = "";
+                        return;
+                    }
+
+                    updatePosition();
+                }
+
+                updatePosition();
+                window.setInterval(advance, 2000);
+                window.addEventListener("resize", updatePosition);
+            });
+            return;
+        }
+
+        const viewport = document.getElementById("testiViewport");
+        const track = document.getElementById("testiTrack");
+        if (!viewport || !track) return;
+
+        const cards = track.children;
+        let index = 0;
+        let timer;
+
+        // Cards visible at once, matching the CSS breakpoints
+        function perView() {
+            return window.innerWidth < 576 ? 1 : window.innerWidth < 992 ? 2 : 3;
+        }
+
+        // Distance to move for one card (card width + gap)
+        function step() {
+            const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+            return cards[0].offsetWidth + gap;
+        }
+
+        function maxIndex() {
+            return cards.length - perView();
+        }
+
+        function go(i) {
+            if (i > maxIndex()) i = 0;
+            if (i < 0) i = maxIndex();
+            index = i;
+            track.style.transform = "translateX(" + (-index * step()) + "px)";
+        }
+
+        function start() {
+            timer = setInterval(function () { go(index + 1); }, 2000);
+        }
+
+        function stop() {
+            clearInterval(timer);
+        }
+
+        const next = document.getElementById("testiNext");
+        const previous = document.getElementById("testiPrev");
+
+        if (next) {
+            next.addEventListener("click", function () {
+                stop();
+                go(index + 1);
+                start();
+            });
+        }
+
+        if (previous) {
+            previous.addEventListener("click", function () {
+                stop();
+                go(index - 1);
+                start();
+            });
+        }
+
+        // Pause while the visitor is reading
+        viewport.addEventListener("mouseenter", stop);
+        viewport.addEventListener("mouseleave", start);
+
+        // Keep the position correct when the screen size changes
+        window.addEventListener("resize", function () {
+            go(index);
+        });
+
+        go(0);
+        start();
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(function () {
+            const introStage = document.getElementById("introStage");
+            if (introStage) introStage.classList.add("is-playing");
+        }, 300);
+    });
