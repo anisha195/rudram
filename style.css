@@ -41,8 +41,6 @@
 }
 /* ===== Uniform section spacing ===== */
 .supply,
-.sell-section,
-.why-section,
 .testi-section,
 .faq-section,
 .about-intro,
@@ -52,8 +50,33 @@
 .products-section,
 .contact-info,
 .differ {
-    padding-top: var(--section-y);
-    padding-bottom: var(--section-y);
+    padding-top: var(--section-y)!important;
+    padding-bottom: var(--section-y)!important;
+}
+/* ===== Mobile: tighter gaps between sections ===== */
+@media (max-width: 575.98px) {
+    :root {
+        --section-y: 2rem;
+    }
+
+    .goals-section,
+    .about-intro,
+    .supply,
+    .testi-section,
+    .faq-section,
+    .products-section,
+    .contact-info,
+    .differ,
+    .stats-section {
+        padding-top: var(--section-y);
+        padding-bottom: var(--section-y);
+    }
+
+    /* Stats and the Why grid use Bootstrap's py-5, so override it here */
+    .py-5 {
+        padding-top: var(--section-y) !important;
+        padding-bottom: var(--section-y) !important;
+    }
 }
 /* ===== 3. Base ===== */
 body {
@@ -253,7 +276,31 @@ h1, h2, h3, h4, h5, h6,
     background-color: var(--industrial-orange);
     color: var(--warm-ivory);
 }
+.hero-mobile-img {
+    display: none;
+}
 
+@media (max-width: 575.98px) {
+
+    /* Belt is replaced by the phone image */
+    .hero-section::before {
+        display: none;
+    }
+
+    .hero-section {
+        display: block;
+        min-height: auto;
+    }
+
+    /* Full-width strip, shaped 1200 x 650 */
+    .hero-mobile-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1200 / 650;
+        object-fit: cover;
+    }
+}
 /* ===== 6. About ===== */
 .about-section {
     background-color: var(--warm-ivory);
@@ -1830,4 +1877,26 @@ h1, h2, h3, h4, h5, h6,
 
 @media (prefers-reduced-motion: reduce) {
     .ring { animation: none; }
+}
+/* ===== Navbar: centred links, phone at the right end ===== */
+.navbar .navbar-brand {
+    margin-right: 1rem;
+}
+
+.nav-phone {
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 1.5rem;
+    color: var(--muted-gold);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-phone i {
+    font-size: 1rem;
+}
+
+.nav-phone:hover {
+    color: var(--warm-ivory);
 }

@@ -64,7 +64,8 @@ document.addEventListener("DOMContentLoaded", function () {
             ".differ",
             ".faq-section",
             ".about-intro",
-            ".goals-section"
+            ".goals-section",
+            ".products-section"
         ];
 
         const observer = new IntersectionObserver(function (entries) {
