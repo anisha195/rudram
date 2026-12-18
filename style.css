@@ -48,7 +48,7 @@
 .about-intro,
 .supply,
 .differ,
-.goals-section
+.goals-section,
 .products-section,
 .contact-info,
 .differ {
@@ -1305,17 +1305,24 @@ h1, h2, h3, h4, h5, h6,
     margin: 0;
 }
 /* ===== Our Goals ===== */
+
+/* Section background and spacing */
 .goals-section {
     background-color: #fff;
+    padding-top: var(--section-y);
+    padding-bottom: var(--section-y);
 }
 
+/* Section heading */
 .goals-heading {
+    font-family: "Barlow", sans-serif;
     color: var(--carbon-black);
     font-size: clamp(2rem, 4vw, 2.8rem);
     font-weight: 800;
     margin: 0;
 }
 
+/* Image with the gold badge overlapping its bottom-right corner */
 .goals-image {
     position: relative;
     max-width: 460px;
@@ -1329,7 +1336,6 @@ h1, h2, h3, h4, h5, h6,
     box-shadow: 0 12px 30px rgba(23, 27, 32, 0.15);
 }
 
-/* Badge overlaps the bottom-right corner of the image */
 .goals-badge {
     position: absolute;
     right: -24px;
@@ -1357,8 +1363,12 @@ h1, h2, h3, h4, h5, h6,
     line-height: 1.1;
 }
 
+/* Sub-headings with an icon badge */
 .goals-sub {
+    display: flex;
+    align-items: center;
     color: var(--carbon-black);
+    font-family: "Barlow", sans-serif;
     font-size: 1.4rem;
     font-weight: 700;
     margin: 2rem 0 0.75rem;
@@ -1368,17 +1378,65 @@ h1, h2, h3, h4, h5, h6,
     margin-top: 0;
 }
 
+.goals-sub i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    margin-right: 0.75rem;
+    border-radius: 50%;
+    background-color: var(--carbon-black);
+    color: var(--muted-gold);
+    font-size: 1.1rem;
+}
+
+/* Body paragraphs */
 .goals-text {
     color: var(--graphite);
     line-height: 1.8;
+    text-align: justify;
+    margin: 0;
+}
+
+/* Values list with check icons */
+.goals-list {
+    list-style: none;
+    padding: 0;
     margin: 0;
     text-align: justify;
 }
 
-/* Phones: keep the badge inside the image */
-@media (max-width: 575.98px) {
+.goals-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--graphite);
+    line-height: 1.7;
+}
+
+.goals-list li i {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    color: var(--industrial-orange);
+    font-size: 1.1rem;
+}
+
+.goals-list strong {
+    color: var(--carbon-black);
+}
+
+/* Phones: stack Vision and Mission, shrink the badge */
+@media (max-width: 767.98px) {
     .goals-badge {
         right: 0;
+        padding: 1rem 1.5rem;
+    }
+
+    .goals-badge strong {
+        font-size: 2rem;
     }
 }
 /* Enquiry page */
