@@ -36,9 +36,25 @@
     --industrial-orange: #e54405; /* Buttons / Accents */
     --muted-gold: #D5A447;        /* Highlights */
     --steel-grey: #AEB5BA;        /* Secondary text */
-    --warm-ivory: #fff;        /* Page backgrounds */
+    --warm-ivory: #fff; 
+    --section-y: 2rem; 
 }
-
+/* ===== Uniform section spacing ===== */
+.supply,
+.sell-section,
+.why-section,
+.testi-section,
+.faq-section,
+.about-intro,
+.supply,
+.differ,
+.goals-section
+.products-section,
+.contact-info,
+.differ {
+    padding-top: var(--section-y);
+    padding-bottom: var(--section-y);
+}
 /* ===== 3. Base ===== */
 body {
     font-family: "Inter", sans-serif;
@@ -621,6 +637,7 @@ h1, h2, h3, h4, h5, h6,
 .supply-text {
     color: var(--graphite);
     line-height: 1.75;
+    text-align: justify;
     margin-bottom: 1.25rem;
 }
 
