@@ -1,5 +1,21 @@
 
 document.addEventListener("DOMContentLoaded", function () {
+        function activateProductTabFromHash() {
+            const tab = Array.from(document.querySelectorAll(".product-nav [data-bs-toggle='list']"))
+                .find(function (link) {
+                    return link.hash === window.location.hash;
+                });
+
+            if (tab) {
+                bootstrap.Tab.getOrCreateInstance(tab).show();
+            }
+        }
+
+        activateProductTabFromHash();
+        window.addEventListener("hashchange", activateProductTabFromHash);
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
         const counters = document.querySelectorAll(".count");
 
         const observer = new IntersectionObserver(function (entries) {
@@ -44,6 +60,8 @@ document.addEventListener("DOMContentLoaded", function () {
             ".why-head",
             ".why-item",
             ".stat-card",
+            ".supply",
+            ".differ",
             ".faq-section",
             ".about-intro",
             ".goals-section"
@@ -198,8 +216,36 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     document.addEventListener("DOMContentLoaded", function () {
-        setTimeout(function () {
-            const introStage = document.getElementById("introStage");
-            if (introStage) introStage.classList.add("is-playing");
-        }, 300);
+        const stage = document.getElementById("introStage");
+
+        // Start only when the rods are at least a third of the way up the screen
+        const observer = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                stage.classList.add("is-playing");
+                observer.disconnect();
+            }
+        }, { rootMargin: "0px 0px -35% 0px", threshold: 0 });
+
+        observer.observe(stage);
+    });
+document.addEventListener("DOMContentLoaded", function () {
+        const stage = document.querySelector(".map-stage");
+        const layers = document.querySelectorAll(".ring-wrap");
+
+        // Move each layer by a different amount, based on how far the map is from screen centre
+        function updateParallax() {
+            const rect = stage.getBoundingClientRect();
+            const offset = rect.top + rect.height / 2 - window.innerHeight / 2;
+
+            layers.forEach(function (layer) {
+                const speed = parseFloat(layer.dataset.speed);
+                layer.style.transform = "translateY(" + offset * speed + "px)";
+            });
+        }
+
+        window.addEventListener("scroll", function () {
+            requestAnimationFrame(updateParallax);
+        }, { passive: true });
+
+        updateParallax();
     });
