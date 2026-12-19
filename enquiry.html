@@ -14,52 +14,60 @@
     </head>
     <body>
         <header id="site-header" class="sticky-top"></header>
+         <main>
         <section class="enquiry-section py-5">
-    <div class="container">
-        <p class="about-label text-center">Get in touch</p>
-        <h1 class="enquiry-heading text-center mb-5">Get Enquiry</h1>
+            <div class="container">
+                <p class="about-label text-center">Get in touch</p>
+                <h1 class="enquiry-heading text-center mb-5">Get Enquiry</h1>
 
-        <div class="row align-items-center g-5">
-            <div class="col-lg-6">
-                <div class="enquiry-image">
-                    <img src="assets/bg_stats.webp" alt="Rudram Steels construction materials">
+                <div class="row align-items-center g-5">
+
+                    <!-- Left: two trucks -->
+                    <div class="col-lg-6">
+                        <div class="truck-stack">
+                            <img class="truck-steel" src="assets/truck.webp" alt="Truck loaded with Indrola TMT steel bars">
+                            <img class="truck-cement" src="assets/truck2.webp" alt="Truck loaded with cement bags">
+                        </div>
+                    </div>
+
+                    <!-- Right: enquiry form -->
+                    <div class="col-lg-6">
+                        <form class="enquiry-form" action="#" method="post">
+                            <input class="enquiry-input" type="text" name="name" placeholder="Name" aria-label="Name" required>
+                            <input class="enquiry-input" type="tel" name="phone" placeholder="Phone" aria-label="Phone" required>
+
+                            <select class="enquiry-input" name="service" aria-label="Service" required>
+                                <option value="" selected disabled>Select service</option>
+                                <option>Bulk supply</option>
+                                <option>Dealer enquiry</option>
+                                <option>Site delivery</option>
+                                <option>Other</option>
+                            </select>
+
+                            <select class="enquiry-input" name="product" aria-label="Product">
+                                <option value="" selected disabled>Select product</option>
+                                <option>TMT Steel Bars</option>
+                                <option>Mild Steel TMT Bars</option>
+                                <option>Indrola TMT Steel</option>
+                                <option>M-Sand</option>
+                                <option>P-Sand</option>
+                                <option>Fly Ash Bricks</option>
+                                <option>Cement</option>
+                                <option>Steel Sheets</option>
+                                <option>Waterproofing Chemicals</option>
+                            </select>
+
+                            <textarea class="enquiry-input enquiry-textarea" name="message" placeholder="Write your message here" aria-label="Message"></textarea>
+
+                            <button class="enquiry-btn" type="submit">Submit Now</button>
+                        </form>
+                    </div>
+
                 </div>
             </div>
+        </section>
+    </main>
 
-            <div class="col-lg-6">
-                <form class="enquiry-form" action="#" method="post">
-                    <input class="enquiry-input" type="text" name="name" placeholder="Name" aria-label="Name" required>
-                    <input class="enquiry-input" type="tel" name="phone" placeholder="Phone" aria-label="Phone" required>
-
-                    <select class="enquiry-input" name="service" aria-label="Service" required>
-                        <option value="" selected disabled>Select service</option>
-                        <option>Bulk supply</option>
-                        <option>Dealer enquiry</option>
-                        <option>Site delivery</option>
-                        <option>Other</option>
-                    </select>
-
-                    <select class="enquiry-input" name="product" aria-label="Product">
-                        <option value="" selected disabled>Select product</option>
-                        <option>TMT Steel Bars</option>
-                        <option>Mild Steel TMT Bars</option>
-                        <option>Indrola TMT Steel</option>
-                        <option>M-Sand</option>
-                        <option>P-Sand</option>
-                        <option>Fly Ash Bricks</option>
-                        <option>Cement</option>
-                        <option>Steel Sheets</option>
-                        <option>Waterproofing Chemicals</option>
-                    </select>
-
-                    <textarea class="enquiry-input enquiry-textarea" name="message" placeholder="Write your message here" aria-label="Message"></textarea>
-
-                    <button class="enquiry-btn" type="submit">Submit Now</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</section>
 <footer id="site-footer" class="site-footer mt-5"></footer>
    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- Bootstrap JS-->

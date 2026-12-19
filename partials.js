@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             <li><a href="index.html">Home</a></li>
                             <li><a href="about.html">About Us</a></li>
                             <li><a href="products.html">Our Products</a></li>
-                            <li><a href="testimonials.html">Testimonials</a></li>
+                            <li><a href="gallery.html">Gallery</a></li>
                             <li><a href="contact.html">Contact Us</a></li>
                             <li><a href="enquiry.html">Enquiry</a></li>
                         </ul>
