@@ -996,9 +996,6 @@ svg {
     font-weight: 800;
     margin: 0;
 }
-.faq-accordion ::after{
-    color: var(--industrial-orange);
-}
 
 .faq-accordion {
     max-width: 800px;
@@ -1907,4 +1904,15 @@ svg {
     .truck {
         top: 90%;
     }
+}
+/* ===== Keep the header pinned on phones ===== */
+header#site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+html,
+body {
+    overflow-x: clip;
 }
