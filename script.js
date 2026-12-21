@@ -65,7 +65,6 @@ document.addEventListener("DOMContentLoaded", function () {
             ".faq-section",
             ".about-intro",
             ".goals-section",
-            ".products-section",
             ".enquiry-section",
             ".truck-stack"
         ];

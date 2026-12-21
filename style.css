@@ -1,6 +1,5 @@
 
-
-/*  1. Fonts */
+/* 1. Fonts */
 @font-face {
     font-family: "Barlow";
     src: url("assets/Barlow-Bold.ttf") format("truetype");
@@ -29,65 +28,51 @@
     font-display: swap;
 }
 
-/* ===== 2. Colours ===== */
+/* 2. Colours and spacing */
 :root {
-    --carbon-black: #212932;      /* Hero / Footer */
-    --graphite: #303840;          /* Cards / Panels */
-    --industrial-orange: #e54405; /* Buttons / Accents */
-    --muted-gold: #D5A447;        /* Highlights */
-    --steel-grey: #AEB5BA;        /* Secondary text */
-    --warm-ivory: #fff; 
-    --section-y: 2rem; 
+    --carbon-black: #212932;
+    --graphite: #303840;
+    --industrial-orange: #e54405;
+    --muted-gold: #D5A447;
+    --steel-grey: #AEB5BA;
+    --warm-ivory: #fff;
+    --section-y: 2rem;
 }
-/* ===== Uniform section spacing ===== */
-.supply,
-.testi-section,
-.faq-section,
-.about-intro,
-.supply,
-.differ,
-.goals-section,
-.products-section,
-.contact-info,
-.differ {
-    padding-top: var(--section-y)!important;
-    padding-bottom: var(--section-y)!important;
-}
-/* ===== Mobile: tighter gaps between sections ===== */
-@media (max-width: 575.98px) {
-    :root {
-        --section-y: 2rem;
-    }
 
-    .goals-section,
-    .about-intro,
-    .supply,
-    .testi-section,
-    .faq-section,
-    .products-section,
-    .contact-info,
-    .differ,
-    .stats-section {
-        padding-top: var(--section-y);
-        padding-bottom: var(--section-y);
-    }
-
-    /* Stats and the Why grid use Bootstrap's py-5, so override it here */
-    .py-5 {
-        padding-top: var(--section-y) !important;
-        padding-bottom: var(--section-y) !important;
-    }
-}
-/* ===== 3. Base ===== */
+/* 3. Base */
 body {
     font-family: "Inter", sans-serif;
     background-color: var(--warm-ivory);
     color: var(--carbon-black);
+    overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6,
 .stat-number {
     font-family: "Barlow", sans-serif;
+}
+
+img,
+iframe,
+svg {
+    max-width: 100%;
+}
+
+/* Uniform section spacing. !important is needed to beat Bootstrap's py-5. */
+.about-intro,
+.why-section,
+.differ,
+.supply,
+.testi-section,
+.faq-section,
+.goals-section,
+.products-section,
+.gallery-section,
+.enquiry-section,
+.truck-section,
+.stats-section {
+    padding-top: var(--section-y) !important;
+    padding-bottom: var(--section-y) !important;
 }
 
 /* Scroll-in animation */
@@ -105,9 +90,31 @@ h1, h2, h3, h4, h5, h6,
     transform: translateX(0);
 }
 
-/* ===== 4. Navbar and buttons ===== */
+/* Shared section labels */
+.about-label,
+.why-label {
+    color: var(--industrial-orange);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.testi-label {
+    color: var(--muted-gold);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* 4. Navbar and buttons */
 .navbar {
     background-color: var(--carbon-black) !important;
+}
+
+.navbar .navbar-brand {
+    margin-right: 1rem;
 }
 
 .navbar .nav-link {
@@ -116,6 +123,25 @@ h1, h2, h3, h4, h5, h6,
 
 .navbar .nav-link:hover {
     color: var(--muted-gold);
+}
+
+.nav-phone {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 1.5rem;
+    color: var(--muted-gold);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-phone i {
+    font-size: 1rem;
+}
+
+.nav-phone:hover {
+    color: var(--warm-ivory);
 }
 
 .btn-warning {
@@ -130,7 +156,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--carbon-black);
 }
 
-/* ===== 5. Hero ===== */
+/* 5. Hero */
 .hero-section {
     position: relative;
     display: flex;
@@ -139,7 +165,6 @@ h1, h2, h3, h4, h5, h6,
     background-color: var(--carbon-black);
 }
 
-/* Image belt that scrolls forever */
 .hero-section::before {
     content: "";
     position: absolute;
@@ -166,7 +191,6 @@ h1, h2, h3, h4, h5, h6,
     padding: 0;
 }
 
-/* Solid panel with angled right edge */
 .hero-panel {
     position: relative;
     flex-shrink: 0;
@@ -176,13 +200,12 @@ h1, h2, h3, h4, h5, h6,
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background-color: var(--graphite);
+    background-color: #fec001;
     padding: 3.5rem 7rem 3.5rem 4rem;
-    color: var(--warm-ivory);
+    color: var(--graphite);
     clip-path: polygon(0 0, 88% 0, 100% 45%, 80% 100%, 0 100%);
 }
 
-/* Gold bar along the top edge of the panel */
 .hero-panel::before {
     content: "";
     position: absolute;
@@ -190,42 +213,43 @@ h1, h2, h3, h4, h5, h6,
     left: 0;
     right: 0;
     height: 6px;
-    background-color: var(--muted-gold);
+    background-color: #56616f;
+
 }
 
 .hero-tagline {
     font-size: 0.8rem;
     letter-spacing: 0.04em;
-    color: var(--warm-ivory);
+    color: var(--graphite);
     margin-bottom: 2rem;
 }
 
 .hero-tagline i {
-    color: var(--muted-gold);
+    color: var(--graphite);
     font-size: 1.6rem;
     margin-right: 0.5rem;
     vertical-align: middle;
 }
 
 .hero-tagline span {
-    color: var(--muted-gold);
+    color: #cc2d3d;
 }
 
 .hero-title {
     font-size: clamp(2.5rem, 4.5vw, 4rem);
     font-weight: 800;
     line-height: 1.05;
-    color: var(--warm-ivory);
+    color: #1d2227;
     margin: 0;
 }
 
 .hero-title span {
     display: block;
-    color: var(--muted-gold);
+    color: var(--graphite);
 }
 
 .hero-text {
-    color: var(--steel-grey);
+    color: var(--graphite);
     margin-bottom: 2rem;
 }
 
@@ -249,7 +273,7 @@ h1, h2, h3, h4, h5, h6,
     justify-content: center;
     width: 58px;
     height: 58px;
-    border: 2px solid var(--muted-gold);
+    border: 2px solid var(--graphite);
     border-radius: 50%;
     color: var(--muted-gold);
     font-size: 1.4rem;
@@ -264,8 +288,8 @@ h1, h2, h3, h4, h5, h6,
 
 .hero-cta {
     display: inline-block;
-    background-color: var(--muted-gold);
-    color: var(--carbon-black);
+    background-color: var(--industrial-orange);
+    color: #fff;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-decoration: none;
@@ -273,46 +297,57 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .hero-cta:hover {
-    background-color: var(--industrial-orange);
+    background-color: var(--graphite);
     color: var(--warm-ivory);
 }
+
 .hero-mobile-img {
     display: none;
 }
 
-@media (max-width: 575.98px) {
-
-    /* Belt is replaced by the phone image */
-    .hero-section::before {
-        display: none;
-    }
-
-    .hero-section {
-        display: block;
-        min-height: auto;
-    }
-
-    /* Full-width strip, shaped 1200 x 650 */
-    .hero-mobile-img {
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1200 / 650;
-        object-fit: cover;
-    }
-}
-/* ===== 6. About ===== */
-.about-section {
+/* 6. About (intro, with rounded image) */
+.about-intro {
     background-color: var(--warm-ivory);
 }
 
-.about-label {
-    color: var(--industrial-orange);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
+.about-intro-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(23, 27, 32, 0.15);
+    animation: border-transform 10s linear infinite alternate;
+}
+
+@keyframes border-transform {
+    0%, 100% { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+    14%      { border-radius: 40% 60% 54% 46% / 49% 60% 40% 51%; }
+    28%      { border-radius: 54% 46% 38% 62% / 49% 70% 30% 51%; }
+    42%      { border-radius: 61% 39% 55% 45% / 61% 38% 62% 39%; }
+    56%      { border-radius: 61% 39% 67% 33% / 70% 50% 50% 30%; }
+    70%      { border-radius: 50% 50% 34% 66% / 56% 68% 32% 44%; }
+    84%      { border-radius: 46% 54% 50% 50% / 35% 61% 39% 65%; }
+}
+
+.intro-title {
+    font-family: "Barlow", sans-serif;
+    color: var(--carbon-black);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin: 0;
+}
+
+.about-intro-text {
+    color: var(--graphite);
+    font-size: 1.15rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin: 0;
+}
+
+/* 7. About (home page block with image and badge) */
+.about-section {
+    background-color: var(--warm-ivory);
 }
 
 .about-heading {
@@ -357,12 +392,13 @@ h1, h2, h3, h4, h5, h6,
     position: absolute;
     right: 0;
     bottom: 0;
+    z-index: 2;
     width: 52%;
     border-radius: 12px;
     box-shadow: 0 12px 30px rgba(23, 27, 32, 0.25);
 }
 
-/* ===== 7. Stats ===== */
+/* 8. Stats */
 .bg-fixed {
     background-color: var(--carbon-black);
     background-image:
@@ -400,11 +436,11 @@ h1, h2, h3, h4, h5, h6,
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-
-/* ===== 8. What We Sell ===== */
+/* 9. What We Sell */
 .sell-section {
     position: relative;
-    padding: 8rem 0 7rem;
+    overflow: hidden;
+    padding: 6rem 0 7rem;
     background-color: var(--warm-ivory);
 }
 
@@ -418,6 +454,7 @@ h1, h2, h3, h4, h5, h6,
         linear-gradient(rgba(23, 27, 32, 0.7), rgba(23, 27, 32, 0.85)),
         url("assets/sell-grid.webp") center / cover no-repeat;
 }
+
 .sell-photo {
     position: absolute;
     top: 0;
@@ -451,8 +488,12 @@ h1, h2, h3, h4, h5, h6,
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    border-left: 1px solid rgba(23, 27, 32, 0.15);
     padding: 2.25rem 1.75rem;
+    border-left: 1px solid rgba(23, 27, 32, 0.15);
+}
+
+.sell-card:first-child {
+    border-left: none;
 }
 
 .sell-icon {
@@ -490,27 +531,15 @@ h1, h2, h3, h4, h5, h6,
     border-color: var(--industrial-orange);
     color: var(--warm-ivory);
 }
-.sell-card:first-child {
-    border-left: none;
-}
 
-/* ===== 9. Why Choose Us ===== */
+/* 10. Why Choose Us */
 .why-section {
-    padding: 5rem 0;
     background-color: #fff;
 }
 
 .why-head {
     text-align: center;
     margin-bottom: 3.5rem;
-}
-
-.why-label {
-    color: var(--industrial-orange);
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.5rem;
 }
 
 .why-head h2 {
@@ -532,7 +561,11 @@ h1, h2, h3, h4, h5, h6,
     align-items: center;
     gap: 1.25rem;
     padding: 1.5rem 0;
-    border-bottom: 1px solid rgb(242, 242, 242);
+    border-bottom: 1px solid rgba(23, 27, 32, 0.12);
+}
+
+.why-item:last-child {
+    border-bottom: none;
 }
 
 .why-col-right .why-item {
@@ -567,20 +600,15 @@ h1, h2, h3, h4, h5, h6,
     max-width: 100%;
     height: auto;
 }
-.why-item {
-    border-bottom: 1px solid rgba(23, 27, 32, 0.12);
-}
-.why-item:last-child {
-    border-bottom: none;
-}
-/* ===== What Makes Us Different ===== */
+
+/* 11. What Makes Us Different */
 .differ {
-    background-color: #fff;
+    background-color: var(--warm-ivory);
 }
 
 .differ-heading {
-    font-family: "Barlow", sans-serif;
     color: var(--carbon-black);
+    font-family: "Barlow", sans-serif;
     font-size: clamp(2rem, 4vw, 2.8rem);
     font-weight: 800;
     margin-bottom: 1rem;
@@ -592,7 +620,14 @@ h1, h2, h3, h4, h5, h6,
     text-align: justify;
 }
 
-/* Round dark badge with a gold icon */
+.differ-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    mix-blend-mode: multiply;
+}
+
 .differ-icon {
     display: flex;
     align-items: center;
@@ -601,8 +636,8 @@ h1, h2, h3, h4, h5, h6,
     height: 64px;
     margin: 0 auto 0.75rem;
     border-radius: 50%;
-    background-color: #56616f;
-    color: var(--industrial-orange);
+    background-color:var(--muted-gold);
+    color: var(--graphite);
     font-size: 1.6rem;
 }
 
@@ -644,34 +679,18 @@ h1, h2, h3, h4, h5, h6,
     color: var(--warm-ivory);
     font-weight: 700;
     text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.differ-btn:hover {
+.differ-btn:hover,
+.differ-btn:focus-visible {
     background-color: var(--muted-gold);
     color: var(--carbon-black);
 }
-.differ-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    background: transparent;
-    mix-blend-mode: multiply;
-}
-/* 10. Supply  */
+
+/* 12. Supply */
 .supply {
     background-color: #fff;
-}
-
-.supply-label {
-    color: var(--industrial-orange);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
 }
 
 .supply-heading {
@@ -731,75 +750,17 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .supply img {
-   display: block;
+    display: block;
     width: 100%;
     max-width: 380px;
     margin: 0 auto;
     aspect-ratio: 4 / 5;
-    object-fit: cover;
     border-radius: 18px;
 }
 
-/*  11. Differ */
-.differ {
-    background-color: var(--warm-ivory);
-}
-
-.differ-label {
-    color: var(--industrial-orange);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-}
-
-.differ-heading {
-    color: var(--carbon-black);
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    font-weight: 800;
-    margin-bottom: 1.25rem;
-}
-
-.differ-text {
-    color: var(--graphite);
-    line-height: 1.75;
-    margin-bottom: 1.75rem;
-}
-
-.differ-btn {
-    display: inline-block;
-    background-color: var(--industrial-orange);
-    color: #fff;
-    font-weight: 700;
-    text-decoration: none;
-    padding: 0.8rem 1.75rem;
-    transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.differ-btn:hover,
-.differ-btn:focus-visible {
-    background-color: var(--muted-gold);
-    color: var(--carbon-black);
-}
-
-.differ img {
-    width: 100%;
-    max-height: 520px;
-    object-fit: cover;
-}
-
-/* ===== 12. Testimonials carousel ===== */
+/* 13. Testimonials carousel */
 .testi-section {
-    padding: 5rem 0;
     background-color: var(--warm-ivory);
-}
-
-.testi-label {
-    color: var(--industrial-orange);
-    font-weight: 600;
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
 }
 
 .testi-heading {
@@ -811,11 +772,6 @@ h1, h2, h3, h4, h5, h6,
 
 .testi-viewport {
     overflow: hidden;
-}
-
-.testi-rows {
-    display: grid;
-    gap: 1.5rem;
 }
 
 .testi-track {
@@ -863,6 +819,7 @@ h1, h2, h3, h4, h5, h6,
     align-items: center;
     gap: 0.9rem;
     padding-top: 1.25rem;
+    border-top: 1px solid rgba(23, 27, 32, 0.12);
 }
 
 .testi-user strong {
@@ -912,10 +869,187 @@ h1, h2, h3, h4, h5, h6,
     border-color: var(--industrial-orange);
     color: var(--warm-ivory);
 }
-.testi-user {
-    border-top: 1px solid rgba(23, 27, 32, 0.12);
+
+/* 14. Our Goals */
+.goals-section {
+    background-color: #fff;
 }
-/* ===== 11. Footer ===== */
+
+.goals-heading {
+    color: var(--carbon-black);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    margin: 0;
+}
+
+.goals-image {
+    position: relative;
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+.goals-image img {
+    display: block;
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(23, 27, 32, 0.15);
+}
+
+.goals-badge {
+    position: absolute;
+    right: -24px;
+    bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.25rem 2rem;
+    background-color: var(--muted-gold);
+    color: var(--carbon-black);
+    text-align: center;
+}
+
+.goals-badge span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.goals-badge strong {
+    font-family: "Barlow", sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.goals-sub {
+    display: flex;
+    align-items: center;
+    color: var(--carbon-black);
+    font-family: "Barlow", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 2rem 0 0.75rem;
+}
+
+.goals-sub:first-child {
+    margin-top: 0;
+}
+
+.goals-sub i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    margin-right: 0.75rem;
+    border-radius: 50%;
+    background-color: var(--carbon-black);
+    color: var(--muted-gold);
+    font-size: 1.1rem;
+}
+
+.goals-text {
+    color: var(--graphite);
+    line-height: 1.8;
+    text-align: justify;
+    margin: 0;
+}
+
+.goals-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: justify;
+}
+
+.goals-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--graphite);
+    line-height: 1.7;
+}
+
+.goals-list li i {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    color: var(--industrial-orange);
+    font-size: 1.1rem;
+}
+
+.goals-list strong {
+    color: var(--carbon-black);
+}
+
+/* 15. FAQ accordion */
+.faq-section {
+    background-color: #fff;
+}
+
+.faq-heading {
+    font-family: "Barlow", sans-serif;
+    color: var(--carbon-black);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    margin: 0;
+}
+.faq-accordion ::after{
+    color: var(--industrial-orange);
+}
+
+.faq-accordion {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-accordion .accordion-item {
+    background-color: transparent;
+    border: none;
+    margin-bottom: 0.75rem;
+}
+
+.faq-accordion .accordion-button,
+.faq-accordion .accordion-button:not(.collapsed) {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: #56616f;
+    color: #fff;
+    font-family: "Barlow", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 1.25rem 1.5rem;
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:focus {
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button::after {
+    flex-shrink: 0;
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #fff;
+    background-size: 14px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.faq-accordion .accordion-body {
+    background-color: #fff;
+    color: var(--graphite);
+    font-size: 1rem;
+    line-height: 1.7;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+/* 16. Footer */
 .site-footer {
     background: var(--carbon-black);
     color: var(--warm-ivory);
@@ -948,14 +1082,6 @@ h1, h2, h3, h4, h5, h6,
     color: var(--muted-gold);
 }
 
-.footer-socials a {
-    font-size: 1.35rem;
-}
-
-.footer-socials a:hover {
-    color: var(--industrial-orange);
-}
-
 .footer-list li {
     margin-bottom: 0.55rem;
 }
@@ -977,88 +1103,13 @@ h1, h2, h3, h4, h5, h6,
     border-radius: 10px;
     background-color: var(--graphite);
 }
-@media (max-width: 575.98px) {
-    .footer-map {
-        height: 220px;
-    }
-}
-
-.footer-map-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--warm-ivory);
-    font-weight: 700;
-}
 
 .footer-bottom {
     padding-top: 1.25rem;
     border-top: 1px solid var(--steel-grey);
-
 }
 
-/* ===== 12. FAQ accordion ===== */
-.faq-section {
-    background-color: #fff;
-}
-
-.faq-heading {
-    font-family: "Barlow", sans-serif;
-    color: var(--carbon-black);
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    font-weight: 800;
-    margin: 0;
-}
-
-.faq-accordion {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.faq-accordion .accordion-item {
-    background-color: transparent;
-    border: none;
-    margin-bottom: 0.75rem;
-}
-
-/* Question bar: #56616f with white text, for every question */
-.faq-accordion .accordion-button,
-.faq-accordion .accordion-button:not(.collapsed) {
-    background-color: #56616f;
-    color: #fff;
-    font-family: "Barlow", sans-serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    padding: 1.25rem 1.5rem;
-    box-shadow: none;
-}
-
-.faq-accordion .accordion-button:focus {
-    box-shadow: none;
-}
-
-/* Arrow: white circle pushed to the right edge */
-.faq-accordion .accordion-button::after {
-    flex-shrink: 0;
-    margin-left: auto;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background-color: #fff;
-    background-size: 14px;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-/* Answer panel */
-.faq-accordion .accordion-body {
-    background-color: #fff;
-    color: var(--graphite);
-    font-size: 1rem;
-    line-height: 1.7;
-    padding: 1.25rem 1.5rem 1.5rem;
-}
-/* ===== 13. About page intro (rods) ===== */
+/* 17. Rods (between About and What We Sell) */
 .intro-stage {
     position: relative;
     height: 140px;
@@ -1117,384 +1168,92 @@ h1, h2, h3, h4, h5, h6,
     100% { opacity: 0; width: 160px; height: 160px; }
 }
 
-.intro-text {
-    text-align: center;
-    padding: 1.5rem 1rem 3rem;
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.8s ease 1.9s, transform 0.8s ease 1.9s;
-}
-
-.intro-stage.is-playing + .intro-text {
-    opacity: 1;
-    transform: none;
-}
-
-.intro-title {
-    color: var(--carbon-black);
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    font-weight: 800;
-    margin: 0;
-}
-
-/* ===== 14. Responsive ===== */
-@media (max-width: 991.98px) {
-    .bg-fixed {
-        background-attachment: scroll;
-    }
-
-    .hero-section > .container {
-        display: block;
-    }
-
-    .sell-section {
-        padding: 5rem 0 4rem;
-    }
-
-    .sell-dark {
-        top: 0;
-        left: 0;
-        width: 100%;
-    }
-
-    .sell-photo {
-        display: none;
-    }
-
-    .sell-content {
-        width: 88%;
-        margin: 0 auto;
-    }
-
-    .sell-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .why-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .why-center {
-        display: none;
-    }
-
-    .why-col-right .why-item {
-        flex-direction: row;
-        text-align: left;
-    }
-
-    .testi-card {
-        flex: 0 0 calc((100% - 1.5rem) / 2);
-    }
-
-    .about-badge {
-        width: 60%;
-    }
-
-    .supply img {
-        max-height: 440px;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .hero-section {
-        display: block;
-    }
-
-    .hero-panel {
-        width: 100%;
-        max-width: none;
-        padding: 2.5rem 1.5rem;
-        clip-path: none;
-    }
-
-    .product-list {
-        grid-template-columns: 1fr;
-    }
-
-    .sell-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .supply-list {
-        grid-template-columns: 1fr;
-    }
-
-    .testi-card {
-        flex: 0 0 100%;
-    }
-
-    .footer-bottom {
-        text-align: center;
-    }
-
-    .intro-stage {
-        height: 100px;
-    }
-
-    .rod {
-        height: 12px;
-        margin-top: -6px;
-    }
-}
-
-/* ===== 15. Reduced motion ===== */
-@media (prefers-reduced-motion: reduce) {
-    .hero-section::before,
-    .reveal,
-    .rod,
-    .intro-text {
-        animation: none;
-        transition: none;
-    }
-
-    .reveal,
-    .intro-text {
-        opacity: 1;
-        transform: none;
-    }
-
-    .rod-left,
-    .rod-right {
-        transform: none;
-    }
-
-    .join-spark {
-        display: none;
-    }
-}
-@media (max-width: 991.98px) {
-    .sell-card:nth-child(3) {
-        border-left: none;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .sell-card {
-        border-left: none;
-        border-top: 1px solid rgba(23, 27, 32, 0.15);
-    }
-
-    .sell-card:first-child {
-        border-top: none;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-}
-/* ===== About intro: image left, text right ===== */
-.about-intro {
-    background-color: var(--warm-ivory);
-    padding: 5rem 0;
-}
-
-.about-intro-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 18px;
-    box-shadow: 0 12px 30px rgba(23, 27, 32, 0.15);
-    animation: border-transform 10s linear infinite alternate forwards;
-}
-
-@keyframes border-transform {
-    0%, 100% {
-        border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
-    }
-
-    14% {
-        border-radius: 40% 60% 54% 46% / 49% 60% 40% 51%;
-    }
-
-    28% {
-        border-radius: 54% 46% 38% 62% / 49% 70% 30% 51%;
-    }
-
-    42% {
-        border-radius: 61% 39% 55% 45% / 61% 38% 62% 39%;
-    }
-
-    56% {
-        border-radius: 61% 39% 67% 33% / 70% 50% 50% 30%;
-    }
-
-    70% {
-        border-radius: 50% 50% 34% 66% / 56% 68% 32% 44%;
-    }
-
-    84% {
-        border-radius: 46% 54% 50% 50% / 35% 61% 39% 65%;
-    }
-}
-
-.intro-text {
-    opacity: 1;
-    transform: none;
-}
-
-.about-label {
-    color: var(--industrial-orange);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-}
-
-.intro-title {
-    font-family: "Barlow", sans-serif;
-    color: var(--carbon-black);
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    font-weight: 800;
-    margin: 0;
-}
-
-.about-intro-text {
-    color: var(--graphite);
-    font-size: 1.15rem;
-    line-height: 1.8;
-    text-align: justify;
-    margin: 0;
-}
-/* ===== Our Goals ===== */
-
-/* Section background and spacing */
-.goals-section {
-    background-color: #fff;
-    padding-top: var(--section-y);
-    padding-bottom: var(--section-y);
-}
-
-/* Section heading */
-.goals-heading {
-    font-family: "Barlow", sans-serif;
-    color: var(--carbon-black);
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    font-weight: 800;
-    margin: 0;
-}
-
-/* Image with the gold badge overlapping its bottom-right corner */
-.goals-image {
+/* 18. Map with orbiting dots */
+.map-stage {
     position: relative;
     max-width: 460px;
     margin: 0 auto;
+    padding: 36px;
+    isolation: isolate;
+    overflow: hidden;
 }
 
-.goals-image img {
+.map-img {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
-    border-radius: 18px;
-    box-shadow: 0 12px 30px rgba(23, 27, 32, 0.15);
+    height: auto;
 }
 
-.goals-badge {
+.ring-wrap {
     position: absolute;
-    right: -24px;
-    bottom: 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1.25rem 2rem;
-    background-color: var(--muted-gold);
-    color: var(--carbon-black);
-    text-align: center;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
 }
 
-.goals-badge span {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.goals-badge strong {
-    font-family: "Barlow", sans-serif;
-    font-size: 2.5rem;
-    font-weight: 800;
-    line-height: 1.1;
-}
-
-/* Sub-headings with an icon badge */
-.goals-sub {
-    display: flex;
-    align-items: center;
-    color: var(--carbon-black);
-    font-family: "Barlow", sans-serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin: 2rem 0 0.75rem;
-}
-
-.goals-sub:first-child {
-    margin-top: 0;
-}
-
-.goals-sub i {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    margin-right: 0.75rem;
+.ring {
+    position: absolute;
     border-radius: 50%;
-    background-color: var(--carbon-black);
-    color: var(--muted-gold);
-    font-size: 1.1rem;
+    border: 1px dashed rgba(213, 164, 71, 0.35);
 }
 
-/* Body paragraphs */
-.goals-text {
-    color: var(--graphite);
-    line-height: 1.8;
-    text-align: justify;
-    margin: 0;
+.ring::before,
+.ring::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background-color: var(--muted-gold);
+    box-shadow: 0 0 8px var(--muted-gold);
 }
 
-/* Values list with check icons */
-.goals-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    text-align: justify;
+.ring::before { top: -4px; }
+.ring::after  { bottom: -4px; }
+
+.ring-a {
+    inset: 10%;
+    animation: spin 18s linear infinite;
 }
 
-.goals-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
-    color: var(--graphite);
-    line-height: 1.7;
+.ring-b {
+    inset: 6%;
+    border-color: rgba(174, 181, 186, 0.3);
+    animation: spin 28s linear infinite reverse;
 }
 
-.goals-list li i {
-    flex-shrink: 0;
-    margin-top: 0.25rem;
-    color: var(--industrial-orange);
-    font-size: 1.1rem;
+.ring-b::before,
+.ring-b::after {
+    background-color: var(--steel-grey);
+    box-shadow: 0 0 8px var(--steel-grey);
+    width: 6px;
+    height: 6px;
 }
 
-.goals-list strong {
-    color: var(--carbon-black);
+.ring-c {
+    inset: 3%;
+    border-color: rgba(229, 68, 5, 0.25);
+    animation: spin 40s linear infinite;
 }
 
-/* Phones: stack Vision and Mission, shrink the badge */
-@media (max-width: 767.98px) {
-    .goals-badge {
-        right: 0;
-        padding: 1rem 1.5rem;
-    }
-
-    .goals-badge strong {
-        font-size: 2rem;
-    }
+.ring-c::before,
+.ring-c::after {
+    background-color: var(--industrial-orange);
+    box-shadow: 0 0 8px var(--industrial-orange);
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
 }
-/* Enquiry page */
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 19. Enquiry */
 .enquiry-section {
     background-color: var(--warm-ivory);
 }
@@ -1507,14 +1266,6 @@ h1, h2, h3, h4, h5, h6,
     margin: 0;
 }
 
-/* Curved top-left corner with a gold border, as in the reference */
-.enquiry-image img {
-    display: block;
-    width: 100%;
-
-}
-
-/* Rounded white fields */
 .enquiry-input {
     display: block;
     width: 100%;
@@ -1543,7 +1294,6 @@ h1, h2, h3, h4, h5, h6,
     resize: vertical;
 }
 
-/* Gold-to-orange pill button */
 .enquiry-btn {
     display: block;
     margin-left: auto;
@@ -1562,24 +1312,40 @@ h1, h2, h3, h4, h5, h6,
     box-shadow: 0 8px 18px rgba(229, 68, 5, 0.3);
 }
 
-/* Phones: slightly smaller corner radius */
-@media (max-width: 575.98px) {
-    .enquiry-image img {
-        border-radius: 120px 12px 12px 12px;
-    }
-
-    .enquiry-btn {
-        width: 100%;
-    }
+.truck-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
 }
-/* ===== Products page ===== */
 
-/* Section background */
+.truck-stack img {
+    display: block;
+    height: auto;
+    background: transparent;
+}
+
+.truck-steel {
+    position: relative;
+    width: 88%;
+    z-index: 1;
+}
+
+.truck-cement {
+    position: relative;
+    width: 84%;
+    margin-top: -11%;
+    z-index: 2;
+    filter: drop-shadow(0 10px 12px rgba(23, 27, 32, 0.2));
+}
+
+/* 20. Products */
 .products-section {
     background-color: var(--warm-ivory);
 }
 
-/* Page heading */
 .products-heading {
     font-family: "Barlow", sans-serif;
     color: var(--carbon-black);
@@ -1588,7 +1354,6 @@ h1, h2, h3, h4, h5, h6,
     margin: 0;
 }
 
-/* ----- Left: category list ----- */
 .product-nav .list-group-item {
     border: 1px solid rgba(23, 27, 32, 0.12);
     border-radius: 0 !important;
@@ -1609,7 +1374,6 @@ h1, h2, h3, h4, h5, h6,
     color: var(--carbon-black);
 }
 
-/* ----- Right: selected category panel ----- */
 .tab-content {
     background-color: #fff;
     padding: 2.5rem;
@@ -1629,7 +1393,6 @@ h1, h2, h3, h4, h5, h6,
     margin-bottom: 1.5rem;
 }
 
-/* ----- Product image cards ----- */
 .product-card {
     height: 100%;
     background-color: var(--warm-ivory);
@@ -1669,137 +1432,11 @@ h1, h2, h3, h4, h5, h6,
     margin: 0.5rem 0 0;
 }
 
-/* Enquire button under each category */
 .tab-pane .btn-warning {
     margin-top: 2rem;
 }
 
-/* ----- Responsive ----- */
-@media (max-width: 991.98px) {
-    .tab-content {
-        padding: 1.75rem;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .product-title {
-        font-size: 1.5rem;
-    }
-}
-.map-stage {
-    position: relative;
-    max-width: 460px;
-    margin: 0 auto;
-    padding: 36px;
-    isolation: isolate;
-    overflow: hidden;
-}
-
-/* Parallax layer: JavaScript moves it as you scroll */
-.ring-wrap {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    will-change: transform;
-}
-
-/* Rotating ring that carries the dots */
-.ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px dashed rgba(213, 164, 71, 0.35);
-}
-
-.ring::before,
-.ring::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    width: 8px;
-    height: 8px;
-    margin-left: -4px;
-    border-radius: 50%;
-    background-color: var(--muted-gold);
-    box-shadow: 0 0 8px var(--muted-gold);
-}
-
-.ring::before { top: -4px; }
-.ring::after  { bottom: -4px; }
-
-/* Three rings: different sizes, speeds and directions */
-/* Rings sit inside the map box: positive insets only */
-.ring-a {
-    inset: 10%;
-    animation: spin 18s linear infinite;
-}
-
-.ring-b {
-    inset: 6%;
-    border-color: rgba(174, 181, 186, 0.3);
-    animation: spin 28s linear infinite reverse;
-}
-
-.ring-b::before,
-.ring-b::after {
-    background-color: var(--steel-grey);
-    box-shadow: 0 0 8px var(--steel-grey);
-    width: 6px;
-    height: 6px;
-}
-
-.ring-c {
-    inset: 3%;
-    border-color: rgba(229, 68, 5, 0.25);
-    animation: spin 40s linear infinite;
-}
-
-.ring-c::before,
-.ring-c::after {
-    background-color: var(--industrial-orange);
-    box-shadow: 0 0 8px var(--industrial-orange);
-    width: 5px;
-    height: 5px;
-    margin-left: -2.5px;
-}
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .ring { animation: none; }
-}
-/* ===== Navbar: centred links, phone at the right end ===== */
-.navbar .navbar-brand {
-    margin-right: 1rem;
-}
-
-.nav-phone {
-    align-items: center;
-    gap: 0.5rem;
-    margin-left: 1.5rem;
-    color: var(--muted-gold);
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.nav-phone i {
-    font-size: 1rem;
-}
-
-.nav-phone:hover {
-    color: var(--warm-ivory);
-}
-/* ===== Gallery ===== */
-
-/* Section background and spacing */
-.gallery-section {
-    background-color: var(--warm-ivory);
-    padding-top: var(--section-y);
-    padding-bottom: var(--section-y);
-}
-
-/* Page heading */
+/* 21. Gallery */
 .gallery-heading {
     font-family: "Barlow", sans-serif;
     color: var(--carbon-black);
@@ -1808,7 +1445,6 @@ h1, h2, h3, h4, h5, h6,
     margin: 0;
 }
 
-/* Title above each photo box */
 .gal-title {
     font-family: "Barlow", sans-serif;
     color: var(--carbon-black);
@@ -1820,7 +1456,6 @@ h1, h2, h3, h4, h5, h6,
     margin-bottom: 0.9rem;
 }
 
-/* Photo box: all slides share the same space, 4:3 shape */
 .gal-slider {
     position: relative;
     aspect-ratio: 4 / 3;
@@ -1828,7 +1463,6 @@ h1, h2, h3, h4, h5, h6,
     background-color: var(--graphite);
 }
 
-/* Slides stacked on top of each other, only the active one shows */
 .gal-slide {
     position: absolute;
     inset: 0;
@@ -1843,7 +1477,6 @@ h1, h2, h3, h4, h5, h6,
     opacity: 1;
 }
 
-/* Round arrow buttons, one on each side of the photo */
 .gal-btn {
     position: absolute;
     top: 50%;
@@ -1866,51 +1499,10 @@ h1, h2, h3, h4, h5, h6,
     background-color: var(--industrial-orange);
 }
 
-.gal-prev {
-    left: 12px;
-}
+.gal-prev { left: 12px; }
+.gal-next { right: 12px; }
 
-.gal-next {
-    right: 12px;
-}
-
-/* Phones: slightly smaller arrows and tighter title */
-@media (max-width: 575.98px) {
-    .gal-btn {
-        width: 34px;
-        height: 34px;
-        font-size: 0.95rem;
-    }
-
-    .gal-prev {
-        left: 8px;
-    }
-
-    .gal-next {
-        right: 8px;
-    }
-
-    .gal-title {
-        font-size: 1.05rem;
-    }
-}
-
-/* Visitors who turn off motion get instant slide changes */
-@media (prefers-reduced-motion: reduce) {
-    .gal-slide {
-        transition: none;
-    }
-}
-/* ===== Contact: truck on the left, square map on the right ===== */
-
-/* Section background and spacing */
-.truck-section {
-    background-color: var(--warm-ivory);
-    padding-top: var(--section-y);
-    padding-bottom: var(--section-y);
-}
-
-/* ----- Left: road ----- */
+/* 22. Contact: truck and square map */
 .truck-road {
     position: relative;
     width: 100%;
@@ -1921,7 +1513,6 @@ h1, h2, h3, h4, h5, h6,
     background-color: var(--graphite);
 }
 
-/* Dashed centre line */
 .truck-road::before {
     content: "";
     position: absolute;
@@ -1933,7 +1524,6 @@ h1, h2, h3, h4, h5, h6,
     background: repeating-linear-gradient(to bottom, var(--warm-ivory) 0 18px, transparent 18px 36px);
 }
 
-/* Stop markers at 10%, 50% and 90% of the road */
 .stop {
     position: absolute;
     left: 50%;
@@ -1955,7 +1545,6 @@ h1, h2, h3, h4, h5, h6,
 .stop-2 { top: 50%; }
 .stop-3 { top: 90%; }
 
-/* Detail text beside each stop, to the right of the road */
 .stop-info {
     position: absolute;
     left: calc(100% + 24px);
@@ -1971,14 +1560,14 @@ h1, h2, h3, h4, h5, h6,
 
 .stop-info h3 {
     font-family: "Barlow", sans-serif;
-    color: var(--carbon-black);
+    color: var(--muted-gold);
     font-size: 1.4rem;
     font-weight: 800;
     margin: 0 0 0.25rem;
 }
 
 .stop-info p {
-    color: var(--graphite);
+    color: #303840;
     font-size: 0.95rem;
     line-height: 1.6;
     margin: 0;
@@ -1998,7 +1587,6 @@ h1, h2, h3, h4, h5, h6,
     to   { opacity: 1; transform: translate(0, -50%); }
 }
 
-/* ----- Truck ----- */
 .truck {
     position: absolute;
     left: 50%;
@@ -2018,7 +1606,6 @@ h1, h2, h3, h4, h5, h6,
     overflow: visible;
 }
 
-/* Drives down, pausing at each stop */
 @keyframes drive {
     0%   { top: 0%;  transform: translate(-50%, -50%); }
     10%  { top: 10%; transform: translate(-50%, -50%); }
@@ -2029,7 +1616,6 @@ h1, h2, h3, h4, h5, h6,
     100% { top: 90%; transform: translate(-50%, -50%); }
 }
 
-/* ----- Right: square map ----- */
 .truck-map {
     position: relative;
     width: 100%;
@@ -2050,14 +1636,198 @@ h1, h2, h3, h4, h5, h6,
     display: block;
 }
 
-/* ----- Phones and tablets ----- */
+/* 23. Responsive: tablet and below */
 @media (max-width: 991.98px) {
+    .bg-fixed {
+        background-attachment: scroll;
+    }
+
+    .hero-section > .container {
+        display: block;
+    }
+
+    .sell-section {
+        padding: var(--section-y) 0;
+    }
+
+    .sell-dark {
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    .sell-photo {
+        display: none;
+    }
+
+    .sell-content {
+        width: 88%;
+        margin: 0 auto;
+    }
+
+    .sell-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sell-card:nth-child(3) {
+        border-left: none;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .why-center {
+        display: none;
+    }
+
+    .why-col-right .why-item {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .testi-card {
+        flex: 0 0 calc((100% - 1.5rem) / 2);
+    }
+
+    .about-badge {
+        width: 60%;
+    }
+
+    .truck-road {
+        margin: 0 auto;
+    }
+
     .truck-map {
         margin: 2rem auto 0;
     }
+
+    .goals-badge {
+        right: 0;
+        padding: 1rem 1.5rem;
+    }
 }
 
+/* 24. Responsive: phones */
 @media (max-width: 575.98px) {
+    :root {
+        --section-y: 1.25rem;
+    }
+
+    /* Hero: panel on top, landscape image below, no belt */
+    .hero-section {
+        display: block;
+        min-height: auto;
+    }
+
+    .hero-section::before {
+        display: none;
+    }
+
+    .hero-panel {
+        width: 100%;
+        max-width: none;
+        padding: 2.5rem 1.5rem;
+        clip-path: none;
+    }
+
+    .hero-title {
+        font-size: 2.1rem;
+        line-height: 1.1;
+    }
+
+    .hero-tagline {
+        font-size: 0.7rem;
+    }
+
+    .material-icons {
+        gap: 0.9rem 0.5rem;
+    }
+
+    .icon-circle {
+        width: 46px;
+        height: 46px;
+        font-size: 1.1rem;
+    }
+
+    .hero-mobile-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1200 / 650;
+        object-fit: cover;
+    }
+
+    .sell-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .sell-card {
+        border-left: none;
+        border-top: 1px solid rgba(23, 27, 32, 0.15);
+    }
+
+    .sell-card:first-child {
+        border-top: none;
+    }
+
+    .product-list,
+    .supply-list {
+        grid-template-columns: 1fr;
+    }
+
+    .product-title {
+        font-size: 1.5rem;
+    }
+
+    .tab-content {
+        padding: 1.75rem;
+    }
+
+    .testi-card {
+        flex: 0 0 100%;
+        padding: 1.5rem;
+    }
+
+    .testi-quote-icon {
+        font-size: 2.5rem;
+    }
+
+    .testi-controls {
+        justify-content: center;
+    }
+
+    .goals-badge strong {
+        font-size: 2rem;
+    }
+
+    .gal-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+    }
+
+    .gal-prev { left: 8px; }
+    .gal-next { right: 8px; }
+
+    .gal-title {
+        font-size: 1.05rem;
+    }
+
+    .enquiry-btn {
+        width: 100%;
+    }
+
+    .truck-steel {
+        width: 100%;
+    }
+
+    .truck-cement {
+        width: 92%;
+        margin-top: -13%;
+    }
+
     .truck-road {
         width: 110px;
         height: 440px;
@@ -2080,59 +1850,61 @@ h1, h2, h3, h4, h5, h6,
     .stop-info p {
         font-size: 0.88rem;
     }
+
+    .footer-map {
+        height: 220px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .intro-stage {
+        height: 100px;
+    }
+
+    .rod {
+        height: 12px;
+        margin-top: -6px;
+    }
+
+    .supply img {
+        max-width: 100%;
+    }
 }
 
-/* ----- Reduced motion: truck at the last stop, all details shown ----- */
+/* 25. Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+    .hero-section::before,
+    .about-intro-img,
+    .ring,
+    .gal-slide,
+    .reveal,
+    .rod,
+    .stop-info,
     .truck {
         animation: none;
-        top: 90%;
+        transition: none;
     }
 
+    .reveal,
     .stop-info {
-        animation: none;
         opacity: 1;
-    }
-}
-/* ===== Enquiry: steel truck above, cement truck slightly overlapping its bottom edge ===== */
-.truck-stack {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    max-width: 560px;
-    margin: 0 auto;
-}
-
-.truck-stack img {
-    display: block;
-    height: auto;
-    background: transparent;
-}
-
-/* Steel truck on top */
-.truck-steel {
-    position: relative;
-    width: 88%;
-    z-index: 1;
-}
-
-/* Cement truck below, pulled up so its top edge overlaps the steel truck's bottom */
-.truck-cement {
-    position: relative;
-    width: 84%;
-    margin-top: -11%;
-    z-index: 2;
-    filter: drop-shadow(0 10px 12px rgba(23, 27, 32, 0.2));
-}
-
-@media (max-width: 575.98px) {
-    .truck-steel {
-        width: 100%;
+        transform: none;
     }
 
-    .truck-cement {
-        width: 92%;
-        margin-top: -13%;
+    .rod-left,
+    .rod-right {
+        transform: none;
+    }
+
+    .join-spark {
+        display: none;
+    }
+
+    .truck {
+        top: 90%;
     }
 }
