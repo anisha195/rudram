@@ -14,6 +14,140 @@ document.addEventListener("DOMContentLoaded", function () {
         activateProductTabFromHash();
         window.addEventListener("hashchange", activateProductTabFromHash);
     });
+    
+   
+    document.addEventListener("DOMContentLoaded", function () {
+        const viewport = document.getElementById("awardsViewport");
+        const track = document.getElementById("awardsTrack");
+        const cards = track.children;
+        let index = 0;
+        let timer;
+
+        function perView() {
+            return window.innerWidth < 576 ? 1 : window.innerWidth < 992 ? 2 : 3;
+        }
+
+        function step() {
+            const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+            return cards[0].offsetWidth + gap;
+        }
+
+        function maxIndex() {
+            return cards.length - perView();
+        }
+
+        function go(i) {
+            if (i > maxIndex()) i = 0;
+            if (i < 0) i = maxIndex();
+            index = i;
+            track.style.transform = "translateX(" + (-index * step()) + "px)";
+        }
+
+        function start() {
+            timer = setInterval(function () { go(index + 1); }, 4000);
+        }
+
+        function stop() {
+            clearInterval(timer);
+        }
+
+        document.getElementById("awardsNext").addEventListener("click", function () {
+            stop(); go(index + 1); start();
+        });
+
+        document.getElementById("awardsPrev").addEventListener("click", function () {
+            stop(); go(index - 1); start();
+        });
+
+        viewport.addEventListener("mouseenter", stop);
+        viewport.addEventListener("mouseleave", start);
+
+        window.addEventListener("resize", function () { go(index); });
+
+        go(0);
+        start();
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const locationEl = document.getElementById("heroLocation");
+        const weatherEl = document.getElementById("heroWeather");
+        const fallback = { name: "Coimbatore", lat: 11.0168, lon: 76.9558 };
+
+        const weatherText = {
+            0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Cloudy",
+            45: "Fog", 48: "Fog",
+            51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
+            61: "Light rain", 63: "Rain", 65: "Heavy rain",
+            80: "Showers", 81: "Showers", 82: "Heavy showers",
+            95: "Thunderstorm", 96: "Thunderstorm", 99: "Thunderstorm"
+        };
+
+        // Turn coordinates into a district name (OpenStreetMap)
+        function getDistrictName(lat, lon) {
+            const url = "https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&lat=" +
+                        lat + "&lon=" + lon;
+            return fetch(url)
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    const a = d.address || {};
+                    return a.state_district || a.county || a.city || a.town || a.village || "Your area";
+                });
+        }
+
+        function showWeather(lat, lon) {
+            const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat +
+                        "&longitude=" + lon + "&current=temperature_2m,weather_code";
+            fetch(url)
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    const temp = Math.round(data.current.temperature_2m);
+                    const label = weatherText[data.current.weather_code] || "";
+                    weatherEl.textContent = temp + "°C · " + label;
+                })
+                .catch(function (err) {
+                    console.error("Weather failed:", err);
+                    weatherEl.textContent = "Weather unavailable";
+                });
+        }
+
+        // Fallback: IP-based (approximate, used only if GPS is denied)
+        function useIpLocation() {
+            fetch("https://ipwho.is/")
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (!d.success) throw new Error("IP lookup failed");
+                    locationEl.textContent = d.city + " (approx.)";
+                    showWeather(d.latitude, d.longitude);
+                })
+                .catch(function () {
+                    locationEl.textContent = fallback.name;
+                    showWeather(fallback.lat, fallback.lon);
+                });
+        }
+
+        function onPosition(pos) {
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+            getDistrictName(lat, lon)
+                .then(function (name) {
+                    locationEl.textContent = name;
+                })
+                .catch(function () {
+                    locationEl.textContent = "Your location";
+                });
+            showWeather(lat, lon);
+        }
+
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(onPosition, useIpLocation, {
+                enableHighAccuracy: false,
+                timeout: 8000,
+                maximumAge: 600000
+            });
+        } else {
+            useIpLocation();
+        }
+    });
 
     document.addEventListener("DOMContentLoaded", function () {
         const counters = document.querySelectorAll(".count");
@@ -253,3 +387,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
         updateParallax();
     });
+

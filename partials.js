@@ -18,13 +18,10 @@ document.addEventListener("DOMContentLoaded", function () {
                             <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
                             <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
                             <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                            <li class="nav-item ms-lg-3">
-                                <a class="btn btn-warning" href="enquiry.html">Enquire</a>
-                            </li>
                         </ul>
                     </div>
 
-                    <a class="nav-phone d-none d-lg-flex flex-shrink-0">
+                    <a class="nav-phone d-none d-lg-flex flex-shrink-0" herf="tel:+91794711285">
                         <i class="bi bi-telephone-fill"></i>
                         <span>+91 79471 12485</span>
                     </a>
@@ -47,29 +44,27 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="col-12 col-lg-3">
                         <img class="footer-logo mb-3" src="assets/logo.webp" alt="Rudram Steels Logo">
                         <p>Trusted steel and construction materials supplier in Coimbatore since 2007.</p>
+                        <p> With a diverse range of building essentials and a commitment to customer satisfaction, we cater to the material according requirements.</p>
                     </div>
 
                     <nav class="col-12 col-lg-3" aria-label="Footer quick links">
-                        <h2 class="footer-heading h5">Quick Links</h2>
+                        <h2 class="footer-heading h5"><i class="bi bi-link-45deg"></i> Quick Links</h2>
                         <ul class="footer-list list-unstyled">
                             <li><a href="index.html">Home</a></li>
                             <li><a href="about.html">About Us</a></li>
                             <li><a href="products.html">Our Products</a></li>
                             <li><a href="gallery.html">Gallery</a></li>
                             <li><a href="contact.html">Contact Us</a></li>
-                            <li><a href="enquiry.html">Enquiry</a></li>
                         </ul>
                     </nav>
 
                     <div class="col-12 col-lg-3">
-                        <h2 class="footer-heading h5">Our Products</h2>
+                        <h2 class="footer-heading h5"><i class="bi bi-box-seam"></i> Our Products</h2>
                         <ul class="footer-list list-unstyled">
-                            <li>TMT Steel Bars</li>
-                            <li>Mild Steel TMT Bars</li>
-                            <li>Indrola TMT Steel</li>
-                            <li>M-Sand</li>
-                            <li>P-Sand</li>
-                            <li>Fly Ash Bricks</li>
+                            <li>TMT Steel </li>
+                            <li>Sand</li>
+                            <li>Aggregate</li>
+                            <li>Bricks</li>
                             <li>Cement</li>
                             <li>Steel Sheets</li>
                             <li>Waterproofing Chemicals</li>
@@ -77,9 +72,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     </div>
 
                     <div class="col-12 col-lg-3">
-                        <h2 class="footer-heading h5">Contact Us</h2>
+                       <h2 class="footer-heading h5"><i class="bi bi-geo-alt-fill"></i> Contact Us</h2>
                         <address class="footer-address">
-                            <p><i class="bi bi-geo-alt-fill"></i> Rudram Steels, No. 260, Cholan Nagar, Selvapuram, Ramamurthy Road, TNBH Housing Unit, Selvapuram - 641026</p>
+                            <p>Rudram Steels, No. 260, Cholan Nagar, Selvapuram, Ramamurthy Road, TNBH Housing Unit, Selvapuram - 641026</p>
                             <p><i class="bi bi-telephone-fill"></i> <a href="tel:+917947112485">+91 79471 12485</a></p>
                         </address>
                     </div>
@@ -101,3 +96,49 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+// WhatsApp floating button and message box
+if (!document.getElementById("wa-widget")) {
+    document.body.insertAdjacentHTML("beforeend", `
+        <div id="wa-widget" class="wa-widget">
+    <div class="wa-panel" id="waPanel">
+        <div class="wa-panel-head">
+            <strong>Chat with Rudram Steels</strong>
+            <button type="button" class="wa-close" id="waClose" aria-label="Close chat">&times;</button>
+        </div>
+        <p class="wa-hint">Type your message and we'll reply on WhatsApp.</p>
+        <textarea id="waText" rows="3" placeholder="Hello, I need a quote for..."></textarea>
+        <button type="button" class="wa-send" id="waSend">Send on WhatsApp</button>
+    </div>
+
+    <a class="wa-toggle wa-contact" href="tel:+917947112485" aria-label="Call us">
+        <i class="bi bi-telephone-fill"></i>
+    </a>
+
+    <button type="button" class="wa-toggle" id="waToggle" aria-label="Open WhatsApp chat">
+        <i class="bi bi-whatsapp"></i>
+    </button>
+</div>
+    `);
+
+    const panel = document.getElementById("waPanel");
+    const toggle = document.getElementById("waToggle");
+    const close = document.getElementById("waClose");
+    const send = document.getElementById("waSend");
+    const text = document.getElementById("waText");
+
+    toggle.addEventListener("click", function () {
+        panel.classList.toggle("is-open");
+        if (panel.classList.contains("is-open")) text.focus();
+    });
+
+    close.addEventListener("click", function () {
+        panel.classList.remove("is-open");
+    });
+
+    send.addEventListener("click", function () {
+        const message = text.value.trim() || "Hello, I would like to know more about your products.";
+        window.open("https://wa.me/917947112485?text=" + encodeURIComponent(message), "_blank");
+        text.value = "";
+        panel.classList.remove("is-open");
+    });
+}
