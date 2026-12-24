@@ -36,6 +36,7 @@
     --muted-gold: #D5A447;
     --steel-grey: #AEB5BA;
     --warm-ivory: #fff;
+    --panel:#fed609;
     --section-y: 2rem;
 }
 
@@ -201,7 +202,7 @@ svg {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    background-color: #fec001;
+    background-color: var(--panel);
     padding-left: 5rem;
     padding-right: 7rem;
     padding: 2rem 7rem 3.5rem 4rem;
