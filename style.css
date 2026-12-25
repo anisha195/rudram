@@ -2126,12 +2126,6 @@ body {
     background-color: var(--muted-gold);
     color: var(--carbon-black);
 }
-/* =====================================================
-   CONTACT PAGE: single screen on desktop
-   Left: truck road on top, enquiry form below
-   Right: map at full height
-   Phones: truck, map, then enquiry
-   ===================================================== */
 
 :root {
     --nav-h: 76px; /* navbar height, used to fit the page to the screen */
@@ -2434,7 +2428,7 @@ body {
 }
 
 select.enquiry-input {
-    background: #fff 
+    background: #fff ;
     padding-right: 2.75rem;
 }
 
