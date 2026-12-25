@@ -1702,6 +1702,7 @@ svg {
 
     .truck-road {
         margin: 0 auto;
+        height: 340px;
     }
 
     .truck-map {
@@ -2125,3 +2126,359 @@ body {
     background-color: var(--muted-gold);
     color: var(--carbon-black);
 }
+/* =====================================================
+   CONTACT PAGE: single screen on desktop
+   Left: truck road on top, enquiry form below
+   Right: map at full height
+   Phones: truck, map, then enquiry
+   ===================================================== */
+
+:root {
+    --nav-h: 76px; /* navbar height, used to fit the page to the screen */
+}
+
+/* ----- Page and grid ----- */
+.contact-page {
+    height: calc(100vh - var(--nav-h));
+    min-height: 620px;
+    padding: 1.25rem 0;
+    background-color: var(--warm-ivory);
+    overflow: hidden;
+}
+
+.contact-grid {
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.contact-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 0;
+}
+
+/* ----- Truck area: takes the space the form doesn't need ----- */
+.contact-truck {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.truck-road {
+    position: relative;
+    width: 240px;
+    height: 100%;
+    border-radius: 12px;
+    background-color: var(--graphite);
+}
+
+/* Dashed centre line */
+.truck-road::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(to bottom, var(--warm-ivory) 0 18px, transparent 18px 36px);
+}
+
+/* Stop markers at 20%, 50% and 80% of the road */
+.stop {
+    position: absolute;
+    left: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--muted-gold);
+    color: var(--carbon-black);
+    font-size: 1.2rem;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 6px rgba(213, 164, 71, 0.2);
+}
+
+.stop-1 { top: 20%; }
+.stop-2 { top: 50%; }
+.stop-3 { top: 80%; }
+
+/* Detail text beside each stop, to the right of the road */
+.stop-info {
+    position: absolute;
+    left: calc(100% + 24px);
+    width: 240px;
+    transform: translateY(-50%);
+    opacity: 0;
+    animation: info-in 0.7s ease forwards;
+}
+
+.info-1 { top: 20%; animation-delay: 1.8s; }
+.info-2 { top: 50%; animation-delay: 4.2s; }
+.info-3 { top: 80%; animation-delay: 6.6s; }
+
+.stop-info h3 {
+    font-family: "Barlow", sans-serif;
+    color: var(--carbon-black);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 0 0 0.2rem;
+}
+
+.stop-info p {
+    color: var(--graphite);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.stop-info a {
+    color: var(--graphite);
+    text-decoration: none;
+}
+
+.stop-info a:hover {
+    color: var(--industrial-orange);
+}
+
+@keyframes info-in {
+    from { opacity: 0; transform: translate(-16px, -50%); }
+    to   { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* ----- Truck: drives down and pauses at each stop ----- */
+.truck {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: 3;
+    width: 48px;
+    height: 96px;
+    transform: translate(-50%, -50%);
+    animation: drive 8s ease-in-out forwards;
+}
+
+.truck-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+@keyframes drive {
+    0%   { top: 0%;   transform: translate(-50%, -50%); }
+    20%  { top: 20%;  transform: translate(-50%, -50%); }
+    35%  { top: 20%;  transform: translate(-50%, -50%); }
+    50%  { top: 50%;  transform: translate(-50%, -50%); }
+    65%  { top: 50%;  transform: translate(-50%, -50%); }
+    80%  { top: 80%;  transform: translate(-50%, -50%); }
+    100% { top: 80%;  transform: translate(-50%, -50%); }
+}
+
+/* ----- Enquiry form: sits below the truck area ----- */
+.contact-form {
+    flex: 0 0 auto;
+}
+
+.contact-form-heading {
+    font-family: "Barlow", sans-serif;
+    color: var(--carbon-black);
+    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+}
+
+.contact-form .enquiry-input {
+    margin-bottom: 0;
+    padding: 0.55rem 1rem;
+    font-size: 0.88rem;
+}
+
+.contact-form .enquiry-textarea {
+    min-height: 64px;
+    height: 64px;
+    resize: none;
+}
+
+.contact-form .enquiry-btn {
+    margin-left: auto;
+    padding: 0.6rem 1.75rem;
+    font-size: 0.95rem;
+}
+
+/* ----- Map: fills the right column ----- */
+.contact-map {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(23, 27, 32, 0.15);
+}
+
+.contact-map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* ----- Phones and tablets: normal scrolling, order truck, map, enquiry ----- */
+@media (max-width: 991.98px) {
+    .contact-page {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        padding: 1.5rem 0;
+    }
+
+    .contact-grid {
+        height: auto;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    /* Children of .contact-left join the grid directly, so the order can be set */
+    .contact-left {
+        display: contents;
+    }
+
+    .contact-truck { order: 1; }
+    .contact-map   { order: 2; }
+    .contact-form  { order: 3; }
+
+    .contact-truck {
+        flex: 0 0 auto;
+        height: 340px;
+    }
+
+    .truck-road {
+        width: 130px;
+        height: 100%;
+    }
+
+    .truck {
+        width: 40px;
+        height: 80px;
+    }
+
+    .stop {
+        width: 44px;
+        height: 44px;
+        font-size: 1rem;
+    }
+
+    .stop-info {
+        left: calc(100% + 16px);
+        width: 170px;
+    }
+
+    .stop-info h3 {
+        font-size: 1.15rem;
+    }
+
+    .stop-info p {
+        font-size: 0.85rem;
+    }
+
+    .contact-map {
+        height: 340px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .contact-form .enquiry-btn {
+        width: 100%;
+    }
+}
+
+/* ----- Reduced motion: show everything at its final state ----- */
+@media (prefers-reduced-motion: reduce) {
+    .truck {
+        animation: none;
+        top: 80%;
+    }
+
+    .stop-info {
+        animation: none;
+        opacity: 1;
+    }
+}
+/* ===== Forms: one style for every form ===== */
+.enquiry-input,
+.wa-panel textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.95rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    background-color: #fff;
+    box-shadow: 0 4px 14px rgba(23, 27, 32, 0.08);
+    color: var(--carbon-black);
+    font: 0.95rem/1.4 "Inter", sans-serif;
+    appearance: none;
+}
+
+select.enquiry-input {
+    background: #fff 
+    padding-right: 2.75rem;
+}
+
+.enquiry-textarea,
+.wa-panel textarea {
+    min-height: 140px;
+    border-radius: 24px;
+    resize: vertical;
+}
+
+.enquiry-input::placeholder { color: var(--steel-grey); opacity: 1; }
+
+.enquiry-input:focus,
+.wa-panel textarea:focus {
+    outline: none;
+    border-color: var(--muted-gold);
+    box-shadow: 0 0 0 3px rgba(213, 164, 71, 0.25);
+}
+
+.enquiry-btn,
+.wa-send {
+    display: block;
+    margin-left: auto;
+    padding: 0.9rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--muted-gold), var(--industrial-orange));
+    color: var(--carbon-black);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.enquiry-btn:hover,
+.wa-send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(229, 68, 5, 0.3);
+}
+
+@media (max-width: 575.98px) {
+    .enquiry-btn { width: 100%; }
+}
+
+/* Compact fields on the contact page */
+.contact-form .enquiry-input { padding: 0.6rem 1.1rem; font-size: 0.88rem; margin-bottom: 0; }
+.contact-form .enquiry-textarea { min-height: 64px; height: 64px; resize: none; }
+.contact-form .enquiry-btn { padding: 0.6rem 1.75rem; font-size: 0.95rem; }

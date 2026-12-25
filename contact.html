@@ -1,106 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head> 
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Rudhram Steels</title>
-        <link rel="icon" type="image/png" href="assets/fav.webp">
-        <link rel="apple-touch-icon" href="assets/fav.webp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Rudhram Steels</title>
+    <link rel="icon" type="image/png" href="assets/fav.webp">
+    <link rel="apple-touch-icon" href="assets/fav.webp">
 
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Your styles (loaded last) -->
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
 
-        <!-- Bootstrap CSS -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-        <!-- Bootstrap Icons -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-        <!-- Your styles -->
-        <link href="style.css" rel="stylesheet">
-    </head>
-    <body>
-        <header id="site-header" class="sticky-top"></header>
-        <section class="truck-section">
-        <div class="container">
-            <div class="row align-items-center">
+    <header id="site-header" class="sticky-top"></header>
 
-                <!-- Left: road and truck -->
-                <div class="col-lg-6">
-                    <div class="truck-road">
-                        <div class="stop stop-1"><i class="bi bi-telephone-fill"></i></div>
-                        <div class="stop stop-2"><i class="bi bi-envelope-fill"></i></div>
-                        <div class="stop stop-3"><i class="bi bi-geo-alt-fill"></i></div>
+    <main>
+        <section class="contact-page">
+            <div class="contact-grid">
 
-                        <div class="stop-info info-1">
-                            <h3>Phone</h3>
-                            <p><a href="tel:+917947112485">+91 79471 12485</a></p>
-                        </div>
-                        <div class="stop-info info-2">
-                            <h3>E-mail</h3>
-                            <p><a href="mailto:[your-email@example.com]">[your-email@example.com]</a></p>
-                        </div>
-                        <div class="stop-info info-3">
-                            <h3>Address</h3>
-                            <p>Rudram Steels, No. 260, Cholan Nagar, Selvapuram, Coimbatore - 641026</p>
-                        </div>
+                <!-- Left column: truck road on top, enquiry form below -->
+                <div class="contact-left">
 
-                        <div class="truck">
-                            <svg class="truck-svg" viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <ellipse cx="30" cy="115" rx="24" ry="4" fill="#000" opacity="0.35"/>
+                    <div class="contact-truck">
+                        <div class="truck-road">
 
-                        <rect x="2" y="14" width="8" height="16" rx="2" fill="#171B20"/>
-                        <rect x="50" y="14" width="8" height="16" rx="2" fill="#171B20"/>
-                        <rect x="2" y="54" width="8" height="16" rx="2" fill="#171B20"/>
-                        <rect x="50" y="54" width="8" height="16" rx="2" fill="#171B20"/>
-                        <rect x="2" y="84" width="8" height="14" rx="2" fill="#171B20"/>
-                        <rect x="50" y="84" width="8" height="14" rx="2" fill="#171B20"/>
+                            <div class="stop stop-1"><i class="bi bi-telephone-fill"></i></div>
+                            <div class="stop stop-2"><i class="bi bi-envelope-fill"></i></div>
+                            <div class="stop stop-3"><i class="bi bi-geo-alt-fill"></i></div>
 
-                        <rect x="10" y="4" width="40" height="76" rx="3" fill="#E54405"/>
+                            <div class="stop-info info-1">
+                                <h3>Phone</h3>
+                                <p><a href="tel:+917947112485">+91 79471 12485</a></p>
+                            </div>
+                            <div class="stop-info info-2">
+                                <h3>E-mail</h3>
+                                <p><a href="mailto:your-email@example.com">your-email@example.com</a></p>
+                            </div>
+                            <div class="stop-info info-3">
+                                <h3>Address</h3>
+                                <p>Rudram Steels, No. 260, Cholan Nagar, Selvapuram, Coimbatore - 641026</p>
+                            </div>
 
-                        <g fill="#AEB5BA" stroke="#303840" stroke-width="0.6">
-                            <circle cx="18" cy="14" r="3.5"/><circle cx="30" cy="14" r="3.5"/><circle cx="42" cy="14" r="3.5"/>
-                            <circle cx="18" cy="26" r="3.5"/><circle cx="30" cy="26" r="3.5"/><circle cx="42" cy="26" r="3.5"/>
-                            <circle cx="18" cy="38" r="3.5"/><circle cx="30" cy="38" r="3.5"/><circle cx="42" cy="38" r="3.5"/>
-                            <circle cx="18" cy="50" r="3.5"/><circle cx="30" cy="50" r="3.5"/><circle cx="42" cy="50" r="3.5"/>
-                            <circle cx="18" cy="62" r="3.5"/><circle cx="30" cy="62" r="3.5"/><circle cx="42" cy="62" r="3.5"/>
-                            <circle cx="18" cy="72" r="3.5"/><circle cx="30" cy="72" r="3.5"/><circle cx="42" cy="72" r="3.5"/>
-                        </g>
+                            <div class="truck">
+                                <svg class="truck-svg" viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <ellipse cx="30" cy="115" rx="24" ry="4" fill="#000" opacity="0.35"/>
+                                    <rect x="2" y="14" width="8" height="16" rx="2" fill="#171B20"/>
+                                    <rect x="50" y="14" width="8" height="16" rx="2" fill="#171B20"/>
+                                    <rect x="2" y="54" width="8" height="16" rx="2" fill="#171B20"/>
+                                    <rect x="50" y="54" width="8" height="16" rx="2" fill="#171B20"/>
+                                    <rect x="2" y="84" width="8" height="14" rx="2" fill="#171B20"/>
+                                    <rect x="50" y="84" width="8" height="14" rx="2" fill="#171B20"/>
+                                    <rect x="10" y="4" width="40" height="76" rx="3" fill="#E54405"/>
+                                    <g fill="#AEB5BA" stroke="#303840" stroke-width="0.6">
+                                        <circle cx="18" cy="14" r="3.5"/><circle cx="30" cy="14" r="3.5"/><circle cx="42" cy="14" r="3.5"/>
+                                        <circle cx="18" cy="26" r="3.5"/><circle cx="30" cy="26" r="3.5"/><circle cx="42" cy="26" r="3.5"/>
+                                        <circle cx="18" cy="38" r="3.5"/><circle cx="30" cy="38" r="3.5"/><circle cx="42" cy="38" r="3.5"/>
+                                        <circle cx="18" cy="50" r="3.5"/><circle cx="30" cy="50" r="3.5"/><circle cx="42" cy="50" r="3.5"/>
+                                        <circle cx="18" cy="62" r="3.5"/><circle cx="30" cy="62" r="3.5"/><circle cx="42" cy="62" r="3.5"/>
+                                        <circle cx="18" cy="72" r="3.5"/><circle cx="30" cy="72" r="3.5"/><circle cx="42" cy="72" r="3.5"/>
+                                    </g>
+                                    <rect x="10" y="78" width="40" height="4" fill="#303840"/>
+                                    <rect x="7" y="90" width="4" height="7" rx="1" fill="#303840"/>
+                                    <rect x="49" y="90" width="4" height="7" rx="1" fill="#303840"/>
+                                    <rect x="13" y="82" width="34" height="30" rx="7" fill="#D5A447"/>
+                                    <rect x="18" y="91" width="24" height="12" rx="3" fill="#303840"/>
+                                    <rect x="20" y="93" width="8" height="5" rx="1" fill="#AEB5BA" opacity="0.7"/>
+                                    <circle cx="20" cy="109" r="2.2" fill="#FFF6C9"/>
+                                    <circle cx="40" cy="109" r="2.2" fill="#FFF6C9"/>
+                                </svg>
+                            </div>
 
-                        <rect x="10" y="78" width="40" height="4" fill="#303840"/>
-
-                        <rect x="7" y="90" width="4" height="7" rx="1" fill="#303840"/>
-                        <rect x="49" y="90" width="4" height="7" rx="1" fill="#303840"/>
-
-                        <rect x="13" y="82" width="34" height="30" rx="7" fill="#D5A447"/>
-                        <rect x="18" y="91" width="24" height="12" rx="3" fill="#303840"/>
-                        <rect x="20" y="93" width="8" height="5" rx="1" fill="#AEB5BA" opacity="0.7"/>
-
-                        <circle cx="20" cy="109" r="2.2" fill="#FFF6C9"/>
-                        <circle cx="40" cy="109" r="2.2" fill="#FFF6C9"/>
-                    </svg>
                         </div>
                     </div>
+
+                    <div class="contact-form">
+                        <p class="about-label">Send an enquiry</p>
+                        <h2 class="contact-form-heading">Tell us what you need</h2>
+
+                        <form action="#" method="post">
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <input class="enquiry-input" type="text" name="name" placeholder="Name" aria-label="Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input class="enquiry-input" type="tel" name="phone" placeholder="Phone" aria-label="Phone" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input class="enquiry-input" type="email" name="email" placeholder="Email" aria-label="Email">
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="enquiry-input" name="product" aria-label="Product">
+                                        <option value="" selected disabled>Select product</option>
+                                        <option>TMT Steel Bars</option>
+                                        <option>Mild Steel TMT Bars</option>
+                                        <option>Indrola TMT Steel</option>
+                                        <option>M-Sand</option>
+                                        <option>P-Sand</option>
+                                        <option>Fly Ash Bricks</option>
+                                        <option>Cement</option>
+                                        <option>Steel Sheets</option>
+                                        <option>Waterproofing Chemicals</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="enquiry-input enquiry-textarea" name="requirements" placeholder="Quantity, delivery location and other requirements" aria-label="Requirements"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button class="enquiry-btn" type="submit">Submit Enquiry</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
                 </div>
 
-            <!-- Right: square map -->
-            <div class="col-lg-6">
-                <div class="truck-map">
+                <!-- Right column: map fills the full height -->
+                <div class="contact-map">
                     <iframe
                         src="https://maps.google.com/maps?q=10.9939138,76.9407863&z=16&output=embed"
                         title="Rudram Steels location map"
                         loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
                         allowfullscreen></iframe>
                 </div>
+
             </div>
+        </section>
+    </main>
 
-        </div>
-    </div>
-</section>
+    <footer id="site-footer" class="site-footer"></footer>
 
-        <footer id="site-footer" class="site-footer mt-5"></footer>
+    <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <!-- Bootstrap JS-->
+    <!-- Bootstrap JS (includes Popper) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Shared header, footer and WhatsApp button -->
     <script src="partials.js"></script>
     <script src="script.js"></script>
 </body>
-    
 </html>
