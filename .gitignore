@@ -1,0 +1,5 @@
+config.php
+.env
+facts-cache.txt
+gemini-error.txt
+test-*.php
