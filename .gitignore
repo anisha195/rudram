@@ -3,3 +3,5 @@ config.php
 facts-cache.txt
 gemini-error.txt
 test-*.php
+vendor/
+node_modules/
