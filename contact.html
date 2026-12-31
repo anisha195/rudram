@@ -81,7 +81,8 @@
                         <p class="about-label">Send an enquiry</p>
                         <h2 class="contact-form-heading">Tell us what you need</h2>
 
-                        <form action="#" method="post">
+                        <form id="enquiryForm" class="enquiry-form" action="send-enquiry.php" method="post">
+                            <input type="text" name="website" class="d-none" tabindex="-1" autocomplete="off">
                             <div class="row g-2">
                                 <div class="col-md-6">
                                     <input class="enquiry-input" type="text" name="name" placeholder="Name" aria-label="Name" required>
@@ -110,6 +111,7 @@
                                     <textarea class="enquiry-input enquiry-textarea" name="requirements" placeholder="Quantity, delivery location and other requirements" aria-label="Requirements"></textarea>
                                 </div>
                                 <div class="col-12">
+                                    <div id="formStatus" class="form-status" role="status"></div>
                                     <button class="enquiry-btn" type="submit">Submit Enquiry</button>
                                 </div>
                             </div>
