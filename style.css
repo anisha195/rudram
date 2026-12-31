@@ -2700,7 +2700,19 @@ select.enquiry-input {
     }
 
     .ai-inner {
-        padding: 1.75rem 1.1rem 1.25rem;
+        padding: 0.75rem;
+       position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        max-width: 1100px;
+        height: min(92vh, 900px);
+        padding: 2.5rem 2.5rem 2rem;
+        background-color: #fff;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(23, 27, 32, 0.25);
+}
     }
 
     .ai-title {
