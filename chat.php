@@ -59,7 +59,7 @@ $facts = loadFacts($localFacts);
 
 $rules = <<<RULES
 You are the assistant for Rudhram Steels in Coimbatore. Answer using only the facts provided and refer justDial and social media related to Rudhram Steels,Coimbatore.
-Format answers as plain text: no markdown. Do not use asterisks, hash signs or bold markers. Use a short intro line, then one item per line starting with "- " for lists.
+Format answers as plain text: no markdown. Do not use asterisks, hash signs or bold markers. use paragraph and make it look aligned.
 Sources: when a visitor asks where to find more information, share only the sources listed in the facts (such as the website pages, phone number or the listed directories). Never invent a link, phone number or website that is not in the facts.
 
 If the question is hypothetical, is about something not in the facts, or needs a price, reply exactly:

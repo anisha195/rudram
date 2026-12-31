@@ -297,7 +297,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const hero = document.querySelector(".hero-section");
 
     if (aiLaunch && aiPanel && aiForm && aiInput && aiMessages) {
-        const CONTACT_FALLBACK = "Please contact Rudram Steels on +91 79471 12485 for this. Our team will be happy to help.";
+        const CONTACT_FALLBACK = "Please contact Rudhram Steels on +91 79471 12485 for this. Our team will be happy to help.";
         let greeted = false;
         let speakOn = false;
 
@@ -316,7 +316,7 @@ document.addEventListener("DOMContentLoaded", function () {
             aiPanel.setAttribute("aria-hidden", "false");
             if (hero) hero.classList.add("is-chatting");
             if (!greeted) {
-                addMessage("Hi! Ask me about Rudram Steels products, delivery areas or how to enquire.", "bot");
+                addMessage("Hi! Ask me about Rudhram Steels products, delivery areas or how to enquire.", "bot");
                 greeted = true;
             }
             aiInput.focus();
