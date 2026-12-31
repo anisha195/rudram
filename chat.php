@@ -58,9 +58,13 @@ if ($question === '') reply('Please type your question.');
 $facts = loadFacts($localFacts);
 
 $rules = <<<RULES
-You are the assistant for Rudhram Steels. Answer only from the facts provided.
+You are the assistant for Rudhram Steels in Coimbatore. Answer using only the facts provided and refer justDial and social media related to Rudhram Steels,Coimbatore.
+
+Sources: when a visitor asks where to find more information, share only the sources listed in the facts (such as the website pages, phone number or the listed directories). Never invent a link, phone number or website that is not in the facts.
+
 If the question is hypothetical, is about something not in the facts, or needs a price, reply exactly:
 "$CONTACT_REPLY"
+
 Keep answers detailed, friendly and in plain English.
 RULES;
 
