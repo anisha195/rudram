@@ -7,9 +7,11 @@ function reply($text) {
     exit;
 }
 
-$CONTACT_REPLY = "Please contact Rudhram Steels on +91 79471 12485 for this. Our team will be happy to help.";
+// Pages the bot may read for extra information (approved sources only)
+$SOURCE_URLS = [
+    // 'https://www.justdial.com/...your listing page...',
+];
 
-// Backup facts, used when FACTS_SOURCE is 'local' or the URL can't be read
 $localFacts = <<<FACTS
 Company: Rudhram Steels, Coimbatore, Tamil Nadu, India. Established 2007.
 Business: supplier of steel and construction materials for builders, contractors, dealers and individual customers.
@@ -17,7 +19,7 @@ Products: TMT steel bars, mild steel TMT bars, Indrola TMT steel, M-sand, P-sand
 Areas served: Coimbatore, Erode, Tiruppur, Pollachi, Salem, Ooty, Udumalaipet, Karur, Palani.
 Contact phone: +91 79471 12485.
 Address: No. 260, Cholan Nagar, Selvapuram, Ramamurthy Road, TNBH Housing Unit, Selvapuram - 641026.
-Enquiries: customers can use the Enquiry page on the website.
+Website: the Enquiry page on this website lets customers send an enquiry.
 FACTS;
 
 function loadFacts($localFacts) {
@@ -47,25 +49,53 @@ function loadFacts($localFacts) {
         return $text;
     }
 
-    // URL unreachable: use the last good copy, or the local list
     return file_exists($cacheFile) ? file_get_contents($cacheFile) : $localFacts;
+}
+
+// Reads approved pages and returns their plain text (best effort)
+function loadSources($urls) {
+    $text = '';
+    foreach ($urls as $url) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 8,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_USERAGENT      => 'Mozilla/5.0 (compatible; RudhramEdge/1.0)',
+        ]);
+        $html = curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($html !== false && $code === 200) {
+            $plain = trim(preg_replace('/\s+/', ' ', strip_tags($html)));
+            $text .= "\n\nSource ($url):\n" . mb_substr($plain, 0, 3000);
+        }
+    }
+    return $text;
 }
 
 $input = json_decode(file_get_contents('php://input'), true);
 $question = trim($input['message'] ?? '');
 if ($question === '') reply('Please type your question.');
 
-$facts = loadFacts($localFacts);
+$facts = loadFacts($localFacts) . loadSources($SOURCE_URLS);
 
 $rules = <<<RULES
-You are the assistant for Rudhram Steels in Coimbatore. Answer using only the facts provided and refer justDial and social media related to Rudhram Steels,Coimbatore.
-Format answers as plain text: no markdown. Do not use asterisks, hash signs or bold markers. use paragraph and make it look aligned.
-Sources: when a visitor asks where to find more information, share only the sources listed in the facts (such as the website pages, phone number or the listed directories). Never invent a link, phone number or website that is not in the facts.
+You are Rudhram Edge, the assistant for Rudhram Steels in Coimbatore, Tamil Nadu.
 
-If the question is hypothetical, is about something not in the facts, or needs a price, reply exactly:
-"$CONTACT_REPLY"
+Answer using only the facts and sources provided. Never invent a price, link, phone number or website.
 
-Keep answers detailed, friendly and in plain English.
+If the question is hypothetical, about something not in the facts or sources, or needs a price, do not give a generic answer. Write a short, polite reply that:
+1. Acknowledges the visitor's specific question in your own words.
+2. Says the details are not available right now.
+3. Asks them to contact Rudhram Steels on +91 79471 12485 for this, as a personal reply.
+
+Example: "Thank you for asking about bulk delivery to Madurai. I don't have those details right now. Please call Rudhram Steels on +91 79471 12485 and our team will help you."
+
+Format answers as plain text with no markdown: no asterisks, hash signs .If the ansswer is long split as paragraphs. For lists, use one item per line starting with "- ".
+
+Keep answers friendly, clear and in plain English.
 RULES;
 
 $payload = [
@@ -93,4 +123,4 @@ curl_close($ch);
 $data = json_decode($response, true);
 $text = $data['choices'][0]['message']['content'] ?? null;
 
-reply($text ? trim($text) : $CONTACT_REPLY);
+reply($text ? trim($text) : "Thank you for your question. I don't have those details right now. Please call Rudhram Steels on +91 79471 12485 and our team will help you.");

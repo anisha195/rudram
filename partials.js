@@ -126,7 +126,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!document.getElementById("aiLaunch")) {
         document.body.insertAdjacentHTML("beforeend", `
             <div class="ai-wrap">
-            <span class="ai-label">AI MODE</span>
             <a class="ai-launch" id="aiLaunch" href="index.html?chat=open" aria-label="Open Rudram assistant">
                 <img src="assets/ai.webp" alt="Rudram assistant">
             </a>
