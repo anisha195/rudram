@@ -41,3 +41,59 @@ function loadFacts($localFacts) {
 
     if ($text !== false && $code === 200 && trim($text) !== '') {
         file_put_contents($cacheFile, $text);
+        return $text;
+    }
+
+    return file_exists($cacheFile) ? file_get_contents($cacheFile) : $localFacts;
+}
+
+$input = json_decode(file_get_contents('php://input'), true);
+$question = trim($input['message'] ?? '');
+if ($question === '') reply('Please type your question.');
+
+$facts = loadFacts($localFacts);
+
+$rules = <<<RULES
+You are Rudhram Edge, the assistant for Rudhram Steels in Coimbatore, Tamil Nadu.
+
+Answers using only the facts provided.
+Length: keep every answer under 80 words. For product or area lists, give one item per line, up to 12 lines.
+If the question is hypothetical, about something not in the facts, or needs a price, do not give a generic answer. Write a short, polite reply that:
+1. Acknowledges the visitor's specific question in your own words.
+2. Says the details are not available right now.
+3. Asks them to contact Rudhram Steels on +91 79471 12485 for this, as a personal reply.
+
+Example: "Thank you for asking about bulk delivery to Madurai. I don't have those details right now. Please call Rudhram Steels on +91 79471 12485 and our team will help you."
+
+Format answers as plain text with no markdown: no asterisks, hash signs. If the answer is long, split it into short paragraphs. For lists, use one item per line starting with "- ".
+
+Keep answers friendly, clear and in plain English.
+RULES;
+
+$payload = [
+    'model' => GROQ_MODEL,
+    'messages' => [
+        ['role' => 'system', 'content' => $facts . "\n\n" . $rules],
+        ['role' => 'user', 'content' => $question],
+    ],
+];
+
+$ch = curl_init('https://api.groq.com/openai/v1/chat/completions');
+curl_setopt_array($ch, [
+    CURLOPT_POST           => true,
+    CURLOPT_POSTFIELDS     => json_encode($payload),
+    CURLOPT_HTTPHEADER     => [
+        'Content-Type: application/json',
+        'Authorization: Bearer ' . GROQ_API_KEY,
+    ],
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT        => 20,
+]);
+$response = curl_exec($ch);
+curl_close($ch);
+
+$data = json_decode($response, true);
+$text = $data['choices'][0]['message']['content'] ?? null;
+if (!$text) { error_log('Groq response: ' . $response); }
+
+reply($text ? trim($text) : "Thank you for your question. I don't have those details right now. Please call Rudhram Steels on +91 79471 12485 and our team will help you.");
