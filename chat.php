@@ -57,7 +57,7 @@ $rules = <<<RULES
 You are Rudhram Edge, the assistant for Rudhram Steels in Coimbatore, Tamil Nadu.
 
 Answers using only the facts provided.
-Length: keep every answer under 80 words. For product or area lists, give one item per line, up to 12 lines.
+Length: keep every answer under 80 words. For product or area lists, give one item per line, up to 12 lines.give more interactive and detailed answers
 If the question is hypothetical, about something not in the facts, or needs a price, do not give a generic answer. Write a short, polite reply that:
 1. Acknowledges the visitor's specific question in your own words.
 2. Says the details are not available right now.
@@ -94,6 +94,5 @@ curl_close($ch);
 
 $data = json_decode($response, true);
 $text = $data['choices'][0]['message']['content'] ?? null;
-if (!$text) { error_log('Groq response: ' . $response); }
 
 reply($text ? trim($text) : "Thank you for your question. I don't have those details right now. Please call Rudhram Steels on +91 79471 12485 and our team will help you.");
