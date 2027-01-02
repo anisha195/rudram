@@ -9,7 +9,8 @@ function reply($text) {
 
 // Pages the bot may read for extra information (approved sources only)
 $SOURCE_URLS = [
-    // 'https://www.justdial.com/...your listing page...',
+    https://www.justdial.com/Coimbatore/Rudhram-Steels-Selvapurm-Viyabarikal-Sangam-Mahal-Opposite-Tnbh-Housing-Unit-Selvapuram/0422PX422-X422-140319130034-K2U2_BZDET,
+    https://www.indiamart.com/rudhram-steels
 ];
 
 $localFacts = <<<FACTS
